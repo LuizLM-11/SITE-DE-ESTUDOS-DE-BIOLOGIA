@@ -1,0 +1,1502 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="BIOLUDOS: site de demonstração para estudar Biologia do 1º ano — simulados, quizzes, laboratório interativo, exercícios, minigames e a IA Bioluda.">
+<meta name="theme-color" content="#071c18">
+<meta property="og:type" content="website"><meta property="og:title" content="BIOLUDOS — Biologia em movimento"><meta property="og:description" content="BIOLUDOS: site de demonstração para estudar Biologia do 1º ano — simulados, quizzes, laboratório interativo, exercícios, minigames e a IA Bioluda.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23b7e47b%27/%3E%3Ctext x=%2750%27 y=%2770%27 font-size=%2762%27 text-anchor=%27middle%27%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
+<title>BIOLUDOS — Biologia em movimento</title>
+<style>
+:root{--forest:#123d32;--green:#1e7656;--lime:#b8db74;--mint:#e8f3e8;--paper:#f7f8f2;--ink:#172820;--muted:#64736a;--line:#dce5da;--white:#fff;--gold:#e9b85c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--forest);color:white;position:sticky;top:0;z-index:10;box-shadow:0 8px 24px #102d251c}
+.top{max-width:1220px;margin:auto;padding:15px 24px;display:flex;align-items:center;gap:26px;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em;font-size:1.18rem;white-space:nowrap}.brandmark{width:38px;height:38px;border-radius:13px;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-size:21px}
+nav{display:flex;gap:5px;overflow-x:auto;scrollbar-width:thin}nav button{border:0;background:transparent;color:#dbe9df;padding:10px 12px;border-radius:10px;font-weight:650;white-space:nowrap;cursor:pointer;font-size:.88rem}nav button.active,nav button:hover{background:#ffffff1c;color:white}
+main{max-width:1180px;margin:0 auto;padding:30px 24px 70px}.hero{background:linear-gradient(115deg,#123d32 0%,#1d684d 65%,#63966a 100%);border-radius:26px;padding:38px;color:white;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;overflow:hidden;position:relative}.eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);font-weight:800}.hero h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.02;margin:12px 0}.hero p{color:#e2eee5;max-width:620px;line-height:1.7}.hero-art{display:grid;place-items:center;font-size:clamp(7rem,18vw,13rem);filter:drop-shadow(0 18px 16px #08251d55);animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px) rotate(3deg)}}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;background:var(--green);color:white;transition:.18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.btn.light{background:var(--lime);color:var(--forest)}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--forest)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.section{display:none;animation:appear .25s ease}.section.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:34px 0 20px}.section-head h2{margin:0;font-size:1.8rem;color:var(--forest)}.section-head p{margin:6px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #163c2510}.card h3{margin:8px 0;color:var(--forest)}.card p{color:var(--muted);line-height:1.55}.card-icon{font-size:1.8rem}.tag{display:inline-block;background:var(--mint);color:var(--green);font-size:.72rem;font-weight:800;padding:5px 9px;border-radius:20px}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:18px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.field{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;font:inherit;background:white;color:var(--ink)}label{font-weight:700;font-size:.9rem;display:block;margin:12px 0 7px}
+.question{padding:18px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.question h4{margin:0 0 12px}.option{display:block;margin:8px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.option:hover{background:var(--mint)}.option input{margin-right:9px;accent-color:var(--green)}
+.result{padding:15px;border-radius:12px;background:var(--mint);margin-top:16px;font-weight:700}.muted{color:var(--muted)}.small{font-size:.82rem}.topic-pills{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.pill{border:1px solid var(--line);background:white;border-radius:30px;padding:8px 12px;cursor:pointer}.pill.selected{background:var(--forest);color:white;border-color:var(--forest)}
+.chat{height:320px;overflow:auto;background:#f6f9f4;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:85%;padding:11px 14px;border-radius:14px;line-height:1.5}.bot{background:white;border:1px solid var(--line);align-self:flex-start}.you{background:var(--forest);color:white;align-self:flex-end}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.stat strong{display:block;font-size:1.8rem;color:var(--forest)}.stat span{font-size:.85rem;color:var(--muted)}
+.visual{background:linear-gradient(135deg,#e8f3e8,#f7f8f2);border-radius:18px;padding:20px;text-align:center}.cell{width:210px;height:210px;border:5px solid #4c986d;border-radius:50%;margin:15px auto;background:radial-gradient(circle at 50% 50%,#bdde9b 0 12%,#80bd83 13% 23%,#d9ebbd 24% 57%,#9fcba1 58% 65%,#d5e9cb 66%);position:relative;display:grid;place-items:center;font-size:2rem}.cell:after{content:"";position:absolute;width:42px;height:42px;border-radius:50%;background:#648db0;box-shadow:0 0 0 7px #ffffff66}.phase{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.phase button{min-width:105px}
+footer{background:#102f27;color:#c8d9ce;padding:25px;text-align:center;font-size:.85rem}
+@media(max-width:850px){.top{align-items:flex-start;flex-direction:column;gap:12px}.hero{grid-template-columns:1fr}.hero-art{display:none}.grid{grid-template-columns:repeat(2,1fr)}.stat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){main{padding:18px 14px 50px}.hero{padding:25px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.stat-grid{grid-template-columns:repeat(2,1fr)}nav{width:100%}.top{padding:12px 14px}}
+</style>
+
+<style>
+:root{--forest:#071c18;--green:#38b879;--lime:#b7e47b;--mint:#15352b;--paper:#081511;--ink:#e8f1e9;--muted:#9aafa2;--line:#254438;--white:#10231d;--gold:#e9bd68}
+body{background:radial-gradient(ellipse at 15% 0%,#15372a 0,transparent 34%),#081511;color:var(--ink)}
+header{background:#071b16eF;backdrop-filter:blur(16px);border-bottom:1px solid #284b3c}
+.brandmark{background:linear-gradient(135deg,#b7e47b,#4cae79);box-shadow:0 0 24px #8fda7540}
+nav button{color:#b9cfc1}nav button.active,nav button:hover{background:#244b39;color:#d9f6ba}
+main{max-width:1240px}.hero{background:radial-gradient(circle at 85% 35%,#3b875b 0,transparent 28%),linear-gradient(115deg,#102c24,#174c37 60%,#1b6545);border:1px solid #35694d;box-shadow:0 24px 70px #0005}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #b8e58a33;border-radius:50%;right:-100px;bottom:-210px;box-shadow:0 0 0 35px #b8e58a0b,0 0 0 75px #b8e58a08}
+.section-head h2{color:#d9f1df}.section-head p,.muted{color:var(--muted)}
+.card,.panel,.stat{background:linear-gradient(145deg,#122820,#0e201a);border:1px solid #294638;box-shadow:0 12px 35px #0002}
+.card{transition:transform .2s,border-color .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);border-color:#4a9568;box-shadow:0 18px 38px #0004}
+.card h3,.panel h3{color:#d7f0dd}.card p{color:#a9bdb0}
+.tag{background:#1b4230;color:#bce78a;border:1px solid #35694b}
+.btn{background:linear-gradient(135deg,#279b65,#176b4c);box-shadow:0 7px 18px #061d1438;color:#f4fff5}
+.btn.light{background:linear-gradient(135deg,#c9ee91,#91cf72);color:#102b20}
+.btn.outline{background:#122820;color:#cfe4d3;border-color:#355443}.btn.outline:hover{background:#1c3b2d}
+.field{background:#0b1b15;color:#e8f1e9;border-color:#345241;color-scheme:dark}.field:focus{outline:2px solid #59b97c;outline-offset:1px}
+.option{border-color:#2b4a3b;background:#10231c;color:#dcebe0}.option:hover{background:#193b2b;border-color:#4b9566}.option:has(input:checked){background:#1b432e;border-color:#70b96d}
+.result{background:#183d2b;color:#d9f3d4;border:1px solid #4a8656}
+.chat{background:#091a14;border:1px solid #284638}.bot{background:#152b21;border-color:#355343;color:#dcebe0}.you{background:#236b4a}
+.pill{background:#10231c;color:#c9ded0;border-color:#355241}.pill.selected{background:#286c49}
+.visual{background:linear-gradient(145deg,#142e23,#0d1e18);border:1px solid #315541}
+.cell{background:radial-gradient(circle,#477eae 0 12%,#a2d18b 13% 18%,#315d3e 19% 23%,#183b2b 24% 57%,#4d9162 58% 63%,#142d21 64%);border-color:#4a9c6d;box-shadow:0 0 35px #42a66b25}
+footer{background:#06120f;border-top:1px solid #244334}
+.question{border-color:#284638}.small{color:#9fb4a6}
+@media(max-width:560px){.hero h1{font-size:2.6rem}.panel{padding:17px}}
+</style>
+
+
+<style>
+.keyline{padding:8px 0;border-bottom:1px solid #294638}.correct{color:#8fe0a2;font-weight:900}.wrong{color:#ff9a87;font-weight:900}
+.cell{font-size:0}.cell:has(svg):after{display:none}.cell:after{content:"";width:42px;height:42px;border-radius:50%;background:#75a7d1;box-shadow:0 0 0 7px #9ed58b55,0 0 22px #6da5d7}
+.phase button{border:1px solid #355b43}
+.phase button:focus{outline:2px solid #b7e47b}
+#answerResult{scroll-margin-top:100px}
+@media print{header,footer,.btn{display:none!important}body{background:white;color:#111}.panel,.card{background:white;color:#111;box-shadow:none;border:1px solid #ccc}.section{display:block!important}}
+</style>
+
+<style>
+.option.ok{background:#1d4f33!important;border-color:#8fe0a2!important}.option.no{background:#4a2420!important;border-color:#ff9a87!important}
+.bubble{white-space:pre-line}.bubble strong{display:block;color:#bce78a;margin-bottom:4px}
+.chat{height:440px}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chips .pill{padding:6px 11px;font-size:.82rem;text-align:left;font:inherit;font-size:.82rem}
+.pill.wrong-pill{background:#5a2a24;border-color:#ff9a87;color:#ffd9d2}.pill:disabled{cursor:default;opacity:.85}
+#simArea,#quizArea,#result-sim,#result-quiz{scroll-margin-top:90px}
+</style>
+<style>.stat strong{color:#fff!important}</style>
+<style>
+.hero-art{cursor:pointer;user-select:none}.hero-art span{display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 10px;border-radius:18px;background:linear-gradient(145deg,#122820,#0e201a);border:1px solid #294638;color:#e8f1e9;font:inherit;cursor:pointer;transition:.2s}
+.tile span{font-size:2.3rem}.tile b{font-size:1.02rem}
+.tile:hover{transform:translateY(-4px) scale(1.02);border-color:#59b97c;box-shadow:0 14px 30px #0004}
+.tiles-s .tile{padding:16px 8px}.tiles-s .tile span{font-size:1.8rem}.tiles-s .tile b{font-size:.9rem;text-align:center}
+.fact{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;padding:16px 20px;border-radius:18px;background:linear-gradient(145deg,#183b2b,#10231c);border:1px solid #35694b;font-weight:650}
+.fact #factBox{flex:1;min-width:200px}
+.lab-info{margin:8px 0 2px;font-weight:700;color:#d9f1df;min-height:1.5em;font-size:.95rem}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.seg button{border:1px solid #355241;background:#10231c;color:#c9ded0;border-radius:30px;padding:8px 13px;cursor:pointer;font:inherit;font-size:.85rem;font-weight:650;transition:.15s}
+.seg button:hover{background:#193b2b}.seg button.on{background:#286c49;border-color:#70b96d;color:#fff}
+.hid{display:none!important}
+.slider{flex:1;min-width:0;accent-color:#59c58b;height:28px}
+.sl{display:flex;align-items:center;gap:10px;margin:12px 0}.sl span,.sl b{font-size:1.1rem;white-space:nowrap}
+.meter{height:12px;background:#0b1b15;border-radius:20px;overflow:hidden;border:1px solid #2b4a3b}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#279b65,#c9ee91);transition:width .25s}
+.svgbox svg{width:100%;max-width:290px;height:auto;display:block;margin:auto}
+.org{cursor:pointer}.org:hover,.org.sel{filter:drop-shadow(0 0 7px #d9f6ba)}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{animation:pop .4s}@keyframes pop{40%{transform:scale(1.07)}}
+.leaf{font-size:60px;transition:font-size .25s;line-height:1.15}.bub{min-height:34px;letter-spacing:3px;font-size:1.1rem}
+.chip{border:1px solid #355241;background:#10231c;color:#e8f1e9;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit;font-weight:650}
+.chip:hover{background:#193b2b}.chip.ok{background:#1d4f33;border-color:#8fe0a2}.chip.sel{background:#286c49;border-color:#d9f6ba}.chip.off{opacity:.45;pointer-events:none}
+.og-ans{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;margin:10px 0;padding:8px;border-radius:12px;background:#0b1b15;border:1px dashed #355241}
+.og-pool{display:flex;flex-wrap:wrap;gap:8px}.og-ar{color:#9aafa2}
+.deck-q{font-size:1.05rem;margin:14px 0}.deck-opts{display:grid;gap:8px}.deck-opts .btn{text-align:left}
+.deck-top{display:flex;justify-content:space-between;margin-bottom:6px}
+.btn.okb{background:#1d4f33!important;border-color:#8fe0a2!important;color:#fff!important}.btn.nob{background:#4a2420!important;border-color:#ff9a87!important;color:#fff!important}
+.deck-fb{min-height:1.6em;margin:10px 0;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .col{display:grid;gap:8px;align-content:start}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mem{aspect-ratio:1;border:1px solid #355241;background:#173a2b;color:#fff;border-radius:12px;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer;padding:3px;overflow:hidden}
+.mem.up{background:#286c49}.mem.done{background:#1d4f33;border-color:#8fe0a2;pointer-events:none}
+.fcard{width:100%;min-height:150px;border-radius:16px;border:1px solid #3b6a4f;background:linear-gradient(145deg,#183b2b,#10231c);color:#fff;font:inherit;font-size:1.1rem;font-weight:700;padding:18px;cursor:pointer}
+.fcard small{display:block;color:#9aafa2;font-weight:600;margin-bottom:8px}
+.punnett{border-collapse:collapse;margin:0 auto}.punnett td,.punnett th{border:1px solid #355241;width:60px;height:48px;text-align:center}.punnett th{background:#183b2b;color:#bce78a}
+.ener-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.8rem}.ener-row b{width:96px;flex:none;font-weight:650}.ener-row .meter{flex:1}.ener-row em{width:62px;text-align:right;font-style:normal;color:#9aafa2}
+.grid.lab,.grid.ex{align-items:start}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}}
+</style>
+
+<style>.top{gap:14px!important}nav button{padding:10px 8px!important;font-size:.83rem!important}#factBox{transform-origin:left center}</style>
+<style>
+.ws-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ws-btns{margin-left:auto;display:flex;gap:8px}
+.ws-wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.ws-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;width:min(100%,480px);touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
+.ws-c{aspect-ratio:1;display:grid;place-items:center;background:#10231c;border-radius:6px;font-weight:800;font-size:clamp(.72rem,2.7vw,1.1rem);color:#e8f1e9;cursor:pointer;transition:background .12s}
+.ws-c.sel{background:#e9bd68;color:#102b20}
+.ws-c.found{color:#fff}
+.ws-c.hint{animation:wspulse .5s 4}@keyframes wspulse{50%{background:#59b97c}}
+.ws-clues{list-style:none;margin:0;padding:0;flex:1;min-width:230px;display:grid;gap:8px}
+.ws-clues li{padding:10px 12px;border:1px solid #2b4a3b;border-radius:12px;background:#10231c;font-size:.9rem;line-height:1.4}
+.ws-clues li .bl{display:block;font-weight:800;letter-spacing:.12em;color:#bce78a;margin-top:2px}
+.ws-clues li.found{background:#1d4f33;border-color:#8fe0a2}.ws-clues li.found .bl{letter-spacing:.05em;color:#fff}
+.xw{display:grid;gap:5px;justify-content:center}
+.xw-line{display:flex;align-items:center;gap:8px}
+.xw-num{width:20px;flex:none;text-align:right;font-weight:800;color:#9aafa2;font-size:.85rem}
+.xw-cells{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;width:calc(var(--n)*34px)}
+.xw-e{visibility:hidden}
+.xw-in,.xw-x{width:100%;aspect-ratio:1;border-radius:7px;text-align:center;font:inherit;font-weight:800;font-size:clamp(.75rem,3vw,1.05rem);padding:0;text-transform:uppercase;min-width:0}
+.xw-in{background:#0b1b15;border:1px solid #355241;color:#fff}
+.xw-in:focus{outline:2px solid #59b97c;background:#14301f}
+.xw-in.ok{background:#1d4f33;border-color:#8fe0a2}.xw-in.bad{background:#4a2420;border-color:#ff9a87}.xw-in.hintc{background:#23506b;border-color:#8bc4e6}
+.xw-x{display:grid;place-items:center;background:#e9bd68;color:#102b20;border:1px solid #ffe3a3}
+.xw-line.done .xw-in{background:#1d4f33;border-color:#8fe0a2}
+.xw-clues{margin:16px 0 0;padding-left:22px;display:grid;gap:6px;font-size:.9rem}
+.xw-clues li.done{color:#8fe0a2}
+@media(max-width:560px){.xw-cells{width:calc(100vw - 100px)}.xw-line{gap:4px}.ws-btns{margin-left:0}}
+</style>
+
+<style>.top{gap:10px!important;padding:12px 16px!important}.brand{font-size:1.05rem!important}nav{gap:2px!important}nav button{padding:9px 6px!important;font-size:.8rem!important}</style>
+<style>
+.grid.lab,.grid.ex{align-items:stretch!important}
+.grid.lab .card{display:flex;flex-direction:column}
+.grid.lab .card>.visual{flex:1;display:flex;flex-direction:column;justify-content:center}
+.grid.lab .card>.sl:last-child,.grid.lab .card>.row:last-child{margin-top:auto}
+.seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.seg4 button{padding:8px 2px;border-radius:12px;font-size:.78rem}
+.grp-l{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9aafa2;margin-top:10px}
+.chips-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.deck-svg{width:100%;max-width:190px;display:block;margin:8px auto}
+.cp-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cp-item{padding:12px 14px;border:1px solid #2b4a3b;border-radius:14px;background:#10231c}
+.cp-item.done{border-color:#8fe0a2;background:#143523}
+.cp-clue{font-size:.9rem;margin-bottom:8px;line-height:1.4}
+.cp-word{display:flex;flex-wrap:wrap;gap:4px}
+.cp-word .xw-in,.cp-word .cp-g{width:32px;height:38px;aspect-ratio:auto;border-radius:7px;text-align:center;font-weight:800;font-size:1rem;padding:0}
+.cp-g{display:grid;place-items:center;background:#1b3d2d;border:1px solid #4a8a62;color:#d9f6ba}
+.cp-g.okg{background:#1d4f33;border-color:#8fe0a2}
+.fo-svg{width:100%;max-width:150px;display:block;margin:6px auto}
+.fo-word{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0}
+.fo-l{min-width:24px;height:32px;border-bottom:3px solid #59b97c;text-align:center;font-weight:800;font-size:1.2rem;line-height:32px}
+.fo-l.miss{color:#ff9a87;border-color:#ff9a87}
+.fo-keys{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.fo-k{width:30px;height:34px;border-radius:8px;border:1px solid #355241;background:#10231c;color:#e8f1e9;font:inherit;font-weight:700;cursor:pointer}
+.fo-k:hover:not(:disabled){background:#193b2b}.fo-k.hit{background:#1d4f33;border-color:#8fe0a2}.fo-k.nope{background:#4a2420;border-color:#ff9a87;opacity:.7}.fo-k:disabled{cursor:default}
+@media(max-width:700px){.cp-list{grid-template-columns:1fr}}
+</style>
+<style>.grid.lab .svgbox svg{max-width:330px}.grid.lab .chip{padding:7px 10px;font-size:.82rem}</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand"><span class="brandmark">✳</span> BIOLUDOS</div>
+ <nav id="nav">
+  <button class="active" data-tab="inicio">🏠 Início</button><button data-tab="simulados">📝 Simulados</button><button data-tab="agente">🤖 IA Bioluda</button><button data-tab="quizzes">⚡ Quizzes</button><button data-tab="laboratorio">🔬 Laboratório</button><button data-tab="visual">🧭 Explore</button><button data-tab="exercicios">🎮 Exercícios</button><button data-tab="minigames">🕹️ Minigames</button><button data-tab="feedback">💬 Feedback</button><button data-tab="estatisticas">📊 Estatísticas</button>
+ </nav>
+</div></header>
+<main>
+<section id="inicio" class="section active">
+ <div class="hero"><div><div class="eyebrow">Biologia • 1º ano</div><h1>Biologia é<br>mais viva aqui.</h1><div class="hero-actions"><button class="btn light" onclick="go('simulados')">📝 Fazer simulado</button><button class="btn" style="background:#ffffff20;border:1px solid #ffffff55" onclick="go('laboratorio')">🔬 Ir ao laboratório</button></div></div><div class="hero-art" data-act="hero" title="Toque!"><span id="heroArt">🌿</span></div></div>
+ <div class="tiles" style="margin-top:22px">
+  <button class="tile" data-act="go" data-to="simulados"><span>📝</span><b>Simulados</b></button>
+  <button class="tile" data-act="go" data-to="agente"><span>🤖</span><b>IA Bioluda</b></button>
+  <button class="tile" data-act="go" data-to="quizzes"><span>⚡</span><b>Quizzes</b></button>
+  <button class="tile" data-act="go" data-to="laboratorio"><span>🔬</span><b>Laboratório</b></button>
+  <button class="tile" data-act="go" data-to="exercicios"><span>🎮</span><b>Exercícios</b></button>
+  <button class="tile" data-act="go" data-to="minigames"><span>🕹️</span><b>Minigames</b></button><button class="tile" data-act="go" data-to="estatisticas"><span>📊</span><b>Estatísticas</b></button><button class="tile" data-act="go" data-to="visual"><span>🧭</span><b>Explore</b></button>
+ </div>
+ <div class="fact"><div id="factBox">🎲 Toque para descobrir uma curiosidade</div><button class="btn light" data-act="fact">Curiosidade</button></div>
+ <div class="section-head"><div><h2>Trilha do 1º ano</h2></div></div>
+ <div class="tiles tiles-s" id="topics"></div>
+</section>
+
+<section id="simulados" class="section">
+ <div class="section-head"><div><h2>Simulados</h2></div><span class="tag">GABARITO AO FINAL</span></div>
+ <div class="panel">
+  <label>Nível</label>
+  <div class="seg" data-for="simLevel"><button class="on" data-act="seg" data-v="escolar">🟢 Escolar</button><button data-act="seg" data-v="prova">🟡 Prova</button><button data-act="seg" data-v="vestibular">🔴 Vestibular</button></div>
+  <select class="field hid" id="simLevel"><option value="escolar">Nível escolar</option><option value="prova">Nível prova</option><option value="vestibular">Nível vestibular</option></select>
+  <label>Questões</label>
+  <div class="seg" data-for="simCount"><button class="on" data-act="seg" data-v="5">5</button><button data-act="seg" data-v="8">8</button><button data-act="seg" data-v="10">10</button></div>
+  <select class="field hid" id="simCount"><option value="5">5 questões</option><option value="8">8 questões</option><option value="10">10 questões</option></select>
+  <label for="simTopic">Conteúdo</label>
+  <select class="field" id="simTopic"></select>
+  <div style="margin-top:16px"><button class="btn" onclick="startSim()">🚀 Iniciar simulado</button></div>
+  <p class="small" id="simMsg" style="color:#e9bd68;margin:10px 0 0"></p>
+ </div>
+ <div id="simArea"></div>
+</section>
+
+<section id="agente" class="section">
+ <div class="section-head"><div><h2>IA Bioluda</h2></div><span class="tag">RESPOSTA NA HORA</span></div>
+ <div class="panel"><div class="chat" id="chat"><div class="bubble bot">Oi! Sou a Bioluda 🌱 Pergunte sobre Biologia ou peça um quiz.</div></div><div class="row" style="margin-top:12px"><input class="field" id="chatInput" placeholder="Pergunte algo de Biologia…"><button class="btn" onclick="sendChat()">Enviar</button></div></div>
+ <div class="topic-pills" id="chatTopics"></div>
+</section>
+
+<section id="quizzes" class="section">
+ <div class="section-head"><div><h2>Quizzes</h2></div></div>
+ <div class="panel">
+  <label for="quizTopic">Tema</label>
+  <select class="field" id="quizTopic"></select>
+  <label>Questões</label>
+  <div class="seg" data-for="quizCount"><button class="on" data-act="seg" data-v="5">5</button><button data-act="seg" data-v="8">8</button><button data-act="seg" data-v="10">10</button></div>
+  <select class="field hid" id="quizCount"><option>5</option><option>8</option><option>10</option></select>
+  <label for="customTopic">Ou digite um assunto</label>
+  <input class="field" id="customTopic" placeholder="Ex.: fotossíntese, DNA, organelas…">
+  <div style="margin-top:16px"><button class="btn" onclick="startQuiz()">⚡ Montar quiz</button></div>
+  <p class="small" id="quizMsg" style="color:#e9bd68;margin:10px 0 0"></p>
+ </div>
+ <div id="quizArea"></div>
+</section>
+
+<section id="laboratorio" class="section">
+ <div class="section-head"><div><h2>Laboratório</h2></div></div>
+ <div class="grid lab">
+
+  <div class="card"><span class="tag">CITOLOGIA</span><h3>Explore a célula</h3>
+   <div class="seg" id="cellSeg"><button class="on" data-act="cellkind" data-v="animal">🐾 Animal</button><button data-act="cellkind" data-v="vegetal">🌱 Vegetal</button><button data-act="cellchal" id="cellChalBtn">🎯 Desafio</button></div>
+   <div class="visual"><div class="svgbox" id="cellBox"></div><p class="lab-info" id="cellInfo">👆 Toque numa estrutura</p></div>
+   <div class="grp-l" id="cellChL">Ou escolha pelo nome</div><div class="chips-row" id="cellChips" style="justify-content:flex-start"></div></div>
+
+  <div class="card"><span class="tag">DIVISÃO CELULAR</span><h3>Mitose em ação</h3>
+   <div class="visual"><div class="svgbox" id="mitBox"></div><div class="meter" style="margin:8px 0"><i id="mitBar"></i></div><p class="lab-info" id="mitTxt"></p><div class="chips-row"><span class="tag" id="mitPl"></span><span class="tag" id="mitCh"></span></div><p class="small muted" style="margin:8px 0 0">Resultado final: 2 células idênticas</p></div>
+   <div class="seg" id="mitSeg"><button data-act="mit" data-i="0">Interfase</button><button data-act="mit" data-i="1">Prófase</button><button data-act="mit" data-i="2">Metáfase</button><button data-act="mit" data-i="3">Anáfase</button><button data-act="mit" data-i="4">Telófase</button></div>
+   <div class="row"><button class="btn outline" data-act="mitprev">◀</button><button class="btn" id="mitPlay" data-act="mitplay">▶ Play</button><button class="btn outline" data-act="mitnext">▶</button></div></div>
+
+  <div class="card"><span class="tag" id="meiTag">MEIOSE I</span><h3>Meiose em ação</h3>
+   <div class="visual"><div class="svgbox" id="meiBox"></div><div class="meter" style="margin:8px 0"><i id="meiBar"></i></div><p class="lab-info" id="meiTxt"></p><div class="chips-row"><span class="tag" id="meiPl"></span><span class="tag" id="meiCh"></span></div><p class="small muted" style="margin:8px 0 0">🟢 de um genitor · 🟠 do outro</p></div>
+   <div class="grp-l">Meiose I</div>
+   <div class="seg seg4" id="meiG1"><button data-act="mei" data-i="0">Prófase</button><button data-act="mei" data-i="1">Metáfase</button><button data-act="mei" data-i="2">Anáfase</button><button data-act="mei" data-i="3">Telófase</button></div>
+   <div class="grp-l">Meiose II</div>
+   <div class="seg seg4" id="meiG2"><button data-act="mei" data-i="4">Prófase</button><button data-act="mei" data-i="5">Metáfase</button><button data-act="mei" data-i="6">Anáfase</button><button data-act="mei" data-i="7">Telófase</button></div>
+   <div class="row" style="margin-top:6px"><button class="btn outline" data-act="meiprev">◀</button><button class="btn" id="meiPlay" data-act="meiplay">▶ Play</button><button class="btn outline" data-act="meinext">▶</button></div></div>
+
+  <div class="card"><span class="tag">MEMBRANA</span><h3>Osmose</h3>
+   <div class="visual"><div class="svgbox" id="osmoBox"></div><p class="lab-info" id="osmoTxt"></p></div>
+   <div class="sl"><span>💧</span><input type="range" class="slider" min="0" max="100" value="50" data-in="osmo" aria-label="Concentração de sal do meio"><span>🧂</span></div></div>
+
+  <div class="card"><span class="tag">METABOLISMO</span><h3>Fotossíntese</h3>
+   <div class="visual"><div class="leaf" id="fotoLeaf">🌿</div><div class="bub" id="fotoBub"></div></div>
+   <div class="sl"><span>☀️</span><input type="range" class="slider" id="fotoL" min="0" max="100" value="60" data-in="foto" aria-label="Luz"></div>
+   <div class="sl"><span>💨</span><input type="range" class="slider" id="fotoC" min="0" max="100" value="30" data-in="foto" aria-label="CO2"></div>
+   <div class="meter"><i id="fotoBar"></i></div><p class="lab-info" id="fotoTxt"></p></div>
+
+  <div class="card"><span class="tag">ENZIMAS</span><h3>Temperatura e pH</h3>
+   <div class="visual"><div class="svgbox" id="enzBox"></div><p class="lab-info" id="enzTxt"></p></div>
+   <div class="sl"><span>🌡️</span><input type="range" class="slider" id="enzT" min="0" max="80" value="37" data-in="enz" aria-label="Temperatura"><b id="enzTv">37°</b></div>
+   <div class="sl"><span>🧪</span><input type="range" class="slider" id="enzP" min="0" max="14" step="0.5" value="7" data-in="enz" aria-label="pH"><b id="enzPv">pH 7</b></div>
+   <div class="meter"><i id="enzBar"></i></div></div>
+
+  <div class="card"><span class="tag">GENÉTICA</span><h3>Quadro de Punnett</h3>
+   <div class="row"><select class="field" id="pnA" data-in="pn"><option>YY</option><option selected>Yy</option><option>yy</option></select><span style="flex:0">×</span><select class="field" id="pnB" data-in="pn"><option>YY</option><option selected>Yy</option><option>yy</option></select></div>
+   <div class="visual" style="margin-top:12px"><div id="pnBox"></div><p class="lab-info" id="pnTxt"></p></div></div>
+
+  <div class="card"><span class="tag">GENÉTICA</span><h3>DNA → RNA → proteína</h3>
+   <div class="visual"><div id="dnaBox"></div></div>
+   <div class="seg" id="dnaBtns" style="justify-content:center"><button data-act="dna" data-b="A">A</button><button data-act="dna" data-b="U">U</button><button data-act="dna" data-b="C">C</button><button data-act="dna" data-b="G">G</button><button data-act="dnanew">🔄 Novo</button></div>
+   <p class="lab-info" id="dnaTxt"></p></div>
+
+  <div class="card"><span class="tag">ECOLOGIA</span><h3>Monte a cadeia</h3>
+   <div id="labChain"></div>
+   <div class="sl" style="margin-bottom:4px"><span>⚡</span><input type="range" class="slider" id="enerS" min="1000" max="20000" step="1000" value="10000" data-in="ener" aria-label="Energia dos produtores"></div>
+   <div id="enerBox"></div></div>
+
+ </div>
+</section>
+
+<section id="visual" class="section">
+ <div class="section-head"><div><h2>Explore</h2></div></div>
+ <div class="grid" id="visualTopics"></div>
+</section>
+
+<section id="exercicios" class="section">
+ <div class="section-head"><div><h2>Exercícios</h2></div></div>
+ <div class="seg" id="exFilter"><button class="on" data-act="exf" data-v="all">✨ Todos</button><button data-act="exf" data-v="quiz">⚡ Rápidos</button><button data-act="exf" data-v="jogo">🎮 Jogos</button><button data-act="exf" data-v="memo">🧠 Memorizar</button></div>
+ <div class="grid ex">
+  <div class="card ex" data-cat="quiz"><span class="tag">V OU F</span><h3>Verdadeiro ou falso?</h3><div id="deck-vf"></div></div>
+  <div class="card ex" data-cat="quiz"><span class="tag">CLASSIFICAÇÃO</span><h3>Que tipo de ser?</h3><div id="deck-proc"></div></div>
+  <div class="card ex" data-cat="quiz"><span class="tag">DIVISÃO CELULAR</span><h3>Mitose ou meiose?</h3><div id="deck-mm"></div></div>
+  <div class="card ex" data-cat="quiz"><span class="tag">METABOLISMO</span><h3>Fotossíntese ou respiração?</h3><div id="deck-fr"></div></div>
+  <div class="card ex" data-cat="quiz"><span class="tag">LACUNAS</span><h3>Complete a frase</h3><div id="deck-cmp"></div></div>
+  <div class="card ex" data-cat="quiz"><span class="tag">CITOLOGIA</span><h3>Quem sou eu?</h3><div id="deck-quem"></div></div>
+  <div class="card ex" data-cat="jogo"><span class="tag">ASSOCIAÇÃO</span><h3>Ligue organela e função</h3><div id="matchGame"></div></div>
+  <div class="card ex" data-cat="jogo"><span class="tag">MEMÓRIA</span><h3>Jogo da memória</h3><div id="memGame"></div></div>
+  <div class="card ex" data-cat="jogo"><span class="tag">SEQUÊNCIA</span><h3>Coloque na ordem</h3><div id="exOrder"></div></div>
+  <div class="card ex" data-cat="jogo"><span class="tag">RELÂMPAGO</span><h3>30 segundos!</h3><div id="flashGame"></div></div>
+  <div class="card ex" data-cat="memo"><span class="tag">FLASHCARDS</span><h3>Revise os termos</h3><div id="fcGame"></div></div>
+  <div class="card ex" data-cat="memo"><span class="tag">DIGITE</span><h3>Palavra-chave</h3><div id="kwGame"></div></div>
+  <div class="card ex" data-cat="quiz"><span class="tag">IMAGEM</span><h3>Que fase é esta?</h3><div id="deck-fase"></div></div>
+  <div class="card ex" data-cat="memo"><span class="tag">CÁLCULO</span><h3>Faça as contas</h3><div id="calcGame"></div></div>
+  <div class="card ex" data-cat="memo"><span class="tag">DNA</span><h3>Complete a fita</h3><div id="fitaGame"></div></div>
+  <div class="card ex" data-cat="quiz"><span class="tag">INTRUSO</span><h3>Qual não pertence?</h3><div id="deck-intr"></div></div>
+  <div class="card ex" data-cat="quiz"><span class="tag">COTIDIANO</span><h3>Biologia no dia a dia</h3><div id="deck-dia"></div></div>
+  <div class="card ex" data-cat="quiz"><span class="tag">CLASSIFICAÇÃO</span><h3>Em que reino?</h3><div id="deck-reino"></div></div>
+  <div class="card ex" data-cat="jogo"><span class="tag">HISTÓRIA</span><h3>Cientistas e descobertas</h3><div id="sciGame"></div></div>
+  <div class="card ex" data-cat="jogo"><span class="tag">FORCA</span><h3>Jogo da forca</h3><div id="forcaGame"></div></div>
+ </div>
+</section>
+
+<section id="minigames" class="section">
+ <div class="section-head"><div><h2>Minigames</h2></div></div>
+ <div class="seg"><button class="on" data-act="mgtab" data-v="ws">🔎 Caça-palavras</button><button data-act="mgtab" data-v="xw">🧩 Cruzadinhas</button><button data-act="mgtab" data-v="cp">✍️ Complete</button></div>
+
+ <div id="mg-ws" class="panel">
+  <div class="ws-top"><span class="tag" id="wsInfo">0/8</span><span class="tag" id="wsTime">⏱️ 00:00</span><span class="ws-btns"><button class="btn outline" data-act="wshint">💡 Dica</button><button class="btn outline" data-act="wsnew">🔄 Novo jogo</button></span></div>
+  <p class="lab-info" id="wsMsg">Arraste sobre as letras ou toque no início e no fim da palavra</p>
+  <div class="ws-wrap"><div id="wsGrid" class="ws-grid"></div><ul id="wsClues" class="ws-clues"></ul></div>
+ </div>
+
+ <div id="mg-xw" class="panel" hidden>
+  <p class="lab-info" id="xwCur">👆 Toque em uma casa para ver a dica</p>
+  <div id="xwBox" class="xw"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" data-act="xwcheck">✅ Conferir</button><button class="btn outline" data-act="xwhint">💡 Dica</button><button class="btn outline" data-act="xwclear">🧹 Limpar</button><button class="btn outline" data-act="xwnew">🔄 Novo</button></div>
+  <p class="lab-info" id="xwMsg"></p>
+  <ol id="xwClues" class="xw-clues"></ol>
+ </div>
+
+ <div id="mg-cp" class="panel" hidden>
+  <div class="ws-top"><span class="tag" id="cpInfo">0/8</span><div class="seg" id="cpLv" style="margin:0"><button data-act="cplv" data-v="f">🙂 Fácil</button><button class="on" data-act="cplv" data-v="m">😐 Médio</button><button data-act="cplv" data-v="d">😤 Difícil</button></div><span class="ws-btns"><button class="btn outline" data-act="cphint">💡 Dica</button><button class="btn outline" data-act="cpcheck">✅ Conferir</button><button class="btn outline" data-act="cpnew">🔄 Novo</button></span></div>
+  <p class="lab-info" id="cpMsg">Complete as palavras usando as dicas</p>
+  <div id="cpList" class="cp-list"></div>
+ </div>
+</section>
+
+<section id="feedback" class="section">
+ <div class="section-head"><div><h2>Feedback</h2></div></div>
+ <div class="panel"><label>Sua nota</label><div class="seg" id="stars"><button data-act="star" data-v="1">⭐</button><button data-act="star" data-v="2">⭐</button><button data-act="star" data-v="3">⭐</button><button data-act="star" data-v="4">⭐</button><button data-act="star" data-v="5">⭐</button></div><label for="feedbackEmail">E-mail</label><input class="field" id="feedbackEmail" type="email" placeholder="voce@exemplo.com"><label for="feedbackText">Comentário</label><textarea class="field" id="feedbackText" rows="4" placeholder="O que você achou do BIOLUDOS?"></textarea><button class="btn" style="margin-top:12px" id="fbSend" onclick="submitFeedback()">Enviar</button><p id="feedbackMsg" class="small muted"></p><p class="small muted">📬 O feedback é enviado por e-mail ao responsável pelo site.</p></div>
+</section>
+
+<section id="estatisticas" class="section">
+ <div class="section-head"><div><h2>Estatísticas</h2><span class="tag" id="stDevice" style="margin-top:8px">💻 Só neste computador</span></div><button class="btn outline" id="resetBtn" onclick="resetStats()">Zerar dados</button></div>
+ <div class="stat-grid"><div class="stat"><strong id="stQuestions">0</strong><span>📝 Questões</span></div><div class="stat"><strong id="stQuizzes">0</strong><span>⚡ Quizzes</span></div><div class="stat"><strong id="stSims">0</strong><span>🏆 Simulados</span></div><div class="stat"><strong id="stTime">00:00:00</strong><span>⏱️ Tempo no site</span></div></div>
+ <div class="panel"><h3>Níveis de simulado</h3><p id="stLevels" class="muted">Você ainda não concluiu simulados.</p><p id="stAccuracy" class="muted"></p><h3>Últimas atividades</h3><div id="stHistory"></div></div>
+</section>
+</main>
+<footer>BIOLUDOS · Biologia em movimento<br><small>Site de demonstração · questões autorais de prática, não são cópias de provas oficiais · seu progresso fica só neste navegador</small></footer>
+<script>
+const topics=[
+["Fundamentos da Biologia","Características dos seres vivos, níveis de organização, método científico e origem da vida.","🌱"],
+["Bioquímica celular","Água, sais minerais, carboidratos, lipídios, proteínas, vitaminas e ácidos nucleicos.","🧪"],
+["Citologia","Membrana plasmática, transporte, citoplasma, organelas e núcleo celular.","🔬"],
+["Metabolismo energético","ATP, enzimas, respiração celular, fermentação, fotossíntese e quimiossíntese.","⚡"],
+["Divisão celular","Ciclo celular, mitose, meiose e sua importância para os organismos.","🧬"],
+["Genética básica","DNA, genes, cromossomos, síntese de proteínas e conceitos introdutórios de hereditariedade.","🧫"],
+["Evolução","Evidências evolutivas, seleção natural, adaptação e teorias evolutivas.","🦎"],
+["Ecologia","Níveis ecológicos, cadeias e teias alimentares, ciclos biogeoquímicos e relações ecológicas.","🌎"],
+["Diversidade da vida","Vírus, bactérias, protistas, fungos, plantas e animais: características gerais.","🦋"]
+];
+const bank=[
+{t:"Fundamentos da Biologia",q:"Qual sequência representa corretamente níveis de organização biológica, do mais simples ao mais complexo?",o:["Órgão → tecido → célula → organismo","Célula → tecido → órgão → sistema","Sistema → órgão → célula → tecido","Organismo → população → célula → órgão"],a:1,l:"escolar"},
+{t:"Bioquímica celular",q:"A principal função dos carboidratos na maioria dos seres vivos é:",o:["Armazenar informação genética","Atuar como fonte de energia","Formar anticorpos exclusivamente","Controlar a entrada de íons no núcleo"],a:1,l:"escolar"},
+{t:"Citologia",q:"A estrutura que controla seletivamente a entrada e a saída de substâncias da célula é:",o:["Ribossomo","Membrana plasmática","Nucléolo","Centríolo"],a:1,l:"escolar"},
+{t:"Metabolismo energético",q:"A fotossíntese transforma energia luminosa em energia química armazenada principalmente em:",o:["Moléculas orgânicas","Sais minerais","Água pura","Oxigênio livre"],a:0,l:"escolar"},
+{t:"Divisão celular",q:"Na mitose, uma célula diploide origina, em condições típicas:",o:["Quatro células haploides","Duas células geneticamente semelhantes","Duas células haploides diferentes","Uma célula sem núcleo"],a:1,l:"escolar"},
+{t:"Genética básica",q:"Em células eucarióticas, a maior parte do DNA está localizada:",o:["No complexo golgiense","No núcleo","Nos lisossomos","Na membrana plasmática"],a:1,l:"escolar"},
+{t:"Evolução",q:"A seleção natural favorece, em determinado ambiente, indivíduos que:",o:["Escolhem desenvolver características","Possuem características hereditárias que aumentam seu sucesso reprodutivo","Sempre são maiores","Não apresentam variação"],a:1,l:"escolar"},
+{t:"Ecologia",q:"Em uma cadeia alimentar, os produtores são organismos que:",o:["Obtêm energia comendo consumidores","Produzem matéria orgânica a partir de substâncias simples","Decompõem apenas animais","Ocupam sempre o último nível"],a:1,l:"escolar"},
+{t:"Diversidade da vida",q:"Uma característica típica das bactérias é serem:",o:["Eucariontes multicelulares","Procariontes unicelulares","Sempre parasitas","Desprovidas de material genético"],a:1,l:"escolar"},
+{t:"Bioquímica celular",q:"A ligação peptídica une unidades de:",o:["Aminoácidos","Monossacarídeos","Ácidos graxos","Nucleotídeos"],a:0,l:"prova"},
+{t:"Citologia",q:"Uma célula animal foi colocada em meio hipotônico. Considerando uma membrana permeável à água, a tendência é:",o:["Perder água e murchar","Ganhar água e aumentar de volume","Manter sempre o mesmo volume","Eliminar o núcleo"],a:1,l:"prova"},
+{t:"Metabolismo energético",q:"Na respiração aeróbia, o oxigênio atua diretamente como:",o:["Doador inicial de elétrons da glicólise","Aceptor final de elétrons na cadeia transportadora","Enzima do ciclo de Krebs","Produto da fermentação lática"],a:1,l:"prova"},
+{t:"Divisão celular",q:"A separação dos cromossomos homólogos ocorre na:",o:["Mitose","Meiose I","Meiose II","Interfase"],a:1,l:"prova"},
+{t:"Genética básica",q:"A sequência de bases de uma molécula de DNA é complementar à outra fita. Se uma fita apresenta A-T-G-C, a complementar será:",o:["A-T-G-C","T-A-C-G","U-A-C-G","G-C-A-T"],a:1,l:"prova"},
+{t:"Ecologia",q:"Se a energia disponível aos produtores é de 20.000 kJ e a transferência média entre níveis é de 10%, a energia aproximada no consumidor secundário será:",o:["2.000 kJ","200 kJ","20 kJ","10.000 kJ"],a:1,l:"prova"},
+{t:"Evolução",q:"Uma população de insetos apresenta variação hereditária na resistência a um pesticida. Após aplicações repetidas, aumenta a frequência de resistentes. Isso é explicado por:",o:["Necessidade individual de adaptação","Seleção natural sobre variação preexistente","Uso e desuso durante a vida","Transformação intencional do DNA"],a:1,l:"prova"},
+{t:"Citologia",q:"Uma substância inibe ribossomos. A consequência celular mais imediata tende a ser a redução da:",o:["Síntese de proteínas","Duplicação de centríolos","Permeabilidade da membrana","Produção de DNA mitocondrial"],a:0,l:"vestibular"},
+{t:"Metabolismo energético",q:"Em uma planta mantida no escuro por tempo prolongado, espera-se que:",o:["A taxa fotossintética aumente indefinidamente","A fotossíntese seja limitada pela ausência de luz, enquanto a respiração continua","A respiração celular cesse imediatamente","O ciclo de Calvin produza glicose sem ATP e NADPH"],a:1,l:"vestibular"},
+{t:"Divisão celular",q:"Uma espécie possui 2n = 12 cromossomos. Ao final da meiose II, cada célula resultante terá:",o:["12 cromossomos simples","6 cromossomos simples","12 pares de homólogos","24 cromátides"],a:1,l:"vestibular"},
+{t:"Ecologia",q:"Em um ecossistema, a retirada de predadores de topo pode provocar aumento de herbívoros e redução da vegetação. Esse efeito em cascata evidencia:",o:["A ausência de relações tróficas","A interdependência entre níveis da teia alimentar","Que decompositores controlam toda população","Que energia circula sem perdas"],a:1,l:"vestibular"},
+{t:"Evolução",q:"Duas populações da mesma espécie ficam geograficamente isoladas e, ao longo de muitas gerações, acumulam diferenças que impedem cruzamentos férteis. O processo está associado à:",o:["Especiação","Clonagem","Sucessão ecológica","Convergência metabólica"],a:0,l:"vestibular"},
+{t:"Bioquímica celular",q:"Uma enzima humana apresenta atividade máxima em determinada faixa de pH. Fora dela, a redução da atividade pode ocorrer porque:",o:["O pH altera a estrutura tridimensional e o sítio ativo","O substrato deixa de possuir átomos","A enzima converte-se em lipídio","Toda ligação covalente é instantaneamente rompida"],a:0,l:"vestibular"},
+{t:"Diversidade da vida",q:"A parede celular das bactérias apresenta, tipicamente, uma substância chamada:",o:["Celulose","Quitina","Peptidoglicano","Lignina"],a:2,l:"prova"},
+{t:"Genética básica",q:"Durante a tradução, a sequência de códons do RNA mensageiro determina a sequência de:",o:["Aminoácidos de uma proteína","Fosfolipídios da membrana","Bases do DNA molde","Monossacarídeos do glicogênio"],a:0,l:"vestibular"},
+{t:"Ecologia",q:"Em uma pirâmide de biomassa de um ecossistema terrestre, espera-se geralmente que:",o:["A biomassa dos produtores seja maior que a dos consumidores primários","A biomassa aumente em todos os níveis tróficos","Os decompositores não tenham biomassa","A biomassa seja igual em todos os níveis"],a:0,l:"vestibular"},
+{t:"Citologia",q:"Uma célula secretora de proteínas tende a apresentar desenvolvimento acentuado de:",o:["Retículo endoplasmático rugoso e complexo golgiense","Lisossomos e parede celular","Cloroplastos e vacúolo central","Centríolos e cápsula"],a:0,l:"vestibular"}
+,{t:"Fundamentos da Biologia",q:"Um estudante observou que plantas de feijão colocadas perto da janela cresciam inclinadas em direção à luz. Ele propôs que “a luz lateral influencia a direção do crescimento” e montou um experimento com dois grupos de plantas, um com luz lateral e outro sem. Nesse procedimento, a frase entre aspas representa:",o:["Uma hipótese, que será testada pelo experimento","Uma lei científica, que dispensa testes","O resultado final do experimento","Uma conclusão definitiva e imutável"],a:0,l:"escolar"}
+,{t:"Fundamentos da Biologia",q:"Em um experimento, dois grupos de camundongos receberam a mesma dieta, mas apenas um deles recebeu um novo suplemento vitamínico. O grupo que não recebeu o suplemento é chamado de grupo controle. A função desse grupo é:",o:["Receber uma dose maior do suplemento","Garantir que todos os animais apresentem o mesmo resultado","Eliminar a necessidade de repetir o experimento","Servir de comparação para verificar se o efeito observado decorre do suplemento"],a:3,l:"prova"}
+,{t:"Fundamentos da Biologia",q:"No século XVII, Francesco Redi colocou pedaços de carne em frascos: alguns abertos, outros cobertos com gaze e outros totalmente fechados. Surgiram larvas apenas na carne dos frascos onde as moscas puderam pousar. Esse resultado contrariava a ideia de que:",o:["As moscas depositam ovos em matéria orgânica","A carne em decomposição atrai insetos","Os seres vivos podem surgir espontaneamente de matéria sem vida","Os frascos fechados impedem a respiração dos insetos"],a:2,l:"prova"}
+,{t:"Fundamentos da Biologia",q:"Os seres vivos mantêm temperatura, pH e concentração de substâncias dentro de limites relativamente estreitos, mesmo quando o ambiente externo varia bastante. Essa capacidade de manter o equilíbrio interno é denominada:",o:["Mutação","Homeostase","Especiação","Fotossíntese"],a:1,l:"prova"}
+,{t:"Fundamentos da Biologia",q:"Um grupo de pesquisadores estuda como o aumento da concentração de CO₂ na atmosfera afeta o número de espécies de uma floresta e as relações entre elas. Considerando os níveis de organização biológica, esse estudo se situa predominantemente no nível de:",o:["Organismo, pois analisa um único indivíduo","Tecido, pois avalia a estrutura das folhas","Comunidade/ecossistema, pois envolve conjuntos de populações de diferentes espécies e fatores do ambiente","Molécula, pois o CO₂ é uma substância química"],a:2,l:"vestibular"}
+,{t:"Fundamentos da Biologia",q:"Em 1953, Stanley Miller montou um aparelho contendo água, metano, amônia e hidrogênio e o submeteu a descargas elétricas, simulando as condições propostas para a atmosfera primitiva. Após alguns dias, foram detectados aminoácidos no líquido. A importância desse experimento está em:",o:["Mostrar que moléculas orgânicas simples podem se formar a partir de substâncias inorgânicas em condições semelhantes às propostas para a Terra primitiva","Provar que a vida surgiu exatamente dessa maneira há bilhões de anos","Comprovar a geração espontânea de microrganismos","Demonstrar que a atmosfera primitiva era rica em oxigênio"],a:0,l:"vestibular"}
+,{t:"Fundamentos da Biologia",q:"Uma reportagem afirmou: “a evolução é apenas uma teoria, ou seja, um palpite sem comprovação”. Do ponto de vista do método científico, essa afirmação é inadequada porque:",o:["Teorias científicas são sempre abandonadas após alguns anos","Uma teoria científica é um conjunto de explicações amplamente sustentado por evidências, capaz de gerar previsões que podem ser testadas","Hipóteses e teorias são exatamente a mesma coisa","A ciência só aceita explicações que não possam ser testadas"],a:1,l:"vestibular"}
+,{t:"Bioquímica celular",q:"Em dias muito quentes, o corpo humano produz suor, e a evaporação da água da pele ajuda a reduzir a temperatura corporal. Esse efeito está relacionado ao fato de a água apresentar:",o:["Alto calor específico e elevado calor de vaporização","Baixa capacidade de dissolver substâncias","Natureza lipídica","Capacidade de armazenar informação genética"],a:0,l:"escolar"}
+,{t:"Bioquímica celular",q:"Uma pessoa com dieta muito pobre em ferro apresenta cansaço e palidez, pois o ferro faz parte da molécula responsável pelo transporte de oxigênio no sangue. Essa molécula é a:",o:["Insulina","Queratina","Clorofila","Hemoglobina"],a:3,l:"prova"}
+,{t:"Bioquímica celular",q:"Os fosfolipídios possuem uma região hidrofílica (“cabeça”) e outra hidrofóbica (“caudas”). Em meio aquoso, essa característica favorece a formação de:",o:["Uma camada simples com as caudas voltadas para a água","Uma bicamada, com as caudas voltadas para o interior e as cabeças voltadas para a água","Uma cadeia de aminoácidos","Uma fita dupla helicoidal"],a:1,l:"prova"}
+,{t:"Bioquímica celular",q:"Em uma amostra de DNA de fita dupla, 30% das bases nitrogenadas são adenina. Nessa mesma amostra, a porcentagem de guanina é de:",o:["20%","30%","40%","70%"],a:0,l:"prova"}
+,{t:"Bioquímica celular",q:"Um estudante mediu a velocidade de uma reação catalisada por uma enzima em diferentes temperaturas. A velocidade aumentou até 37 °C, atingiu o máximo e caiu bruscamente a 70 °C; ao resfriar a amostra de volta a 37 °C, a atividade não se recuperou. A melhor explicação para a perda irreversível de atividade é:",o:["Esgotamento do substrato a 70 °C","Desnaturação da enzima, com alteração de sua estrutura tridimensional e do sítio ativo","Aumento do número de moléculas de enzima","Transformação da enzima em carboidrato"],a:1,l:"vestibular"}
+,{t:"Bioquímica celular",q:"A anemia falciforme resulta da substituição de um único aminoácido na cadeia da hemoglobina, o que altera a forma das hemácias e dificulta a circulação. Essa situação ilustra que:",o:["Proteínas não dependem da sequência de aminoácidos","Alterações em aminoácidos só afetam lipídios","A sequência de aminoácidos determina a conformação e a função da proteína, de modo que pequenas alterações podem comprometê-la","A hemoglobina é um carboidrato de reserva"],a:2,l:"vestibular"}
+,{t:"Bioquímica celular",q:"Cupins e bovinos aproveitam a celulose da madeira e do capim graças a microrganismos que vivem em seu sistema digestório, enquanto a espécie humana não digere esse carboidrato. Isso ocorre porque:",o:["A celulose é um lipídio insolúvel","A espécie humana não produz enzimas capazes de quebrar as ligações da celulose, ao contrário dos microrganismos simbiontes dos cupins e bovinos","A celulose só existe em animais","Os microrganismos simbiontes sintetizam o DNA do hospedeiro"],a:1,l:"vestibular"}
+,{t:"Citologia",q:"Em uma célula vegetal, a estrutura rígida de celulose situada por fora da membrana plasmática, que confere sustentação e proteção à célula, é a:",o:["Parede celular","Núcleo","Ribossomo","Lisossomo"],a:0,l:"escolar"}
+,{t:"Citologia",q:"A bomba de sódio e potássio mantém concentrações diferentes desses íons nos dois lados da membrana, movendo-os contra o gradiente de concentração. Esse tipo de movimento é classificado como:",o:["Difusão simples","Osmose","Transporte ativo, com gasto de ATP","Difusão facilitada"],a:2,l:"prova"}
+,{t:"Citologia",q:"As células do pâncreas que produzem enzimas digestivas exportam grandes quantidades de proteínas. A ordem correta do caminho dessas proteínas até a secreção é:",o:["Complexo golgiense → núcleo → lisossomo","Retículo endoplasmático rugoso → complexo golgiense → vesículas de secreção → exocitose","Mitocôndria → centríolo → membrana","Ribossomo livre → cloroplasto → vacúolo"],a:1,l:"prova"}
+,{t:"Citologia",q:"Em algumas doenças genéticas, os lisossomos não funcionam adequadamente e as células acumulam substâncias não digeridas. Isso ocorre porque os lisossomos:",o:["Armazenam o DNA da célula","Realizam a fotossíntese","Sintetizam proteínas da membrana","Contêm enzimas hidrolíticas responsáveis pela digestão intracelular"],a:3,l:"prova"}
+,{t:"Citologia",q:"Em um experimento, aminoácidos radioativos foram oferecidos a células secretoras. Após poucos minutos, a radioatividade foi detectada no retículo endoplasmático rugoso; depois, no complexo golgiense; por fim, em vesículas próximas à membrana plasmática. Esses resultados permitem concluir que:",o:["As proteínas secretadas são sintetizadas no núcleo","As proteínas seguem uma rota de endomembranas — retículo, Golgi e vesículas — até serem liberadas da célula","Os aminoácidos são convertidos em lipídios no Golgi","A membrana plasmática produz os aminoácidos"],a:1,l:"vestibular"}
+,{t:"Citologia",q:"Folhas de alface temperadas com sal e deixadas por algum tempo murcham e liberam líquido. Esse fenômeno ocorre porque, nas células das folhas:",o:["O sal entra pelos cloroplastos e produz glicose","O meio externo se tornou hipertônico, e a água saiu por osmose, reduzindo o volume do vacúolo","A parede celular se dissolve em contato com o sal","A membrana plasmática perde a permeabilidade à água e o volume aumenta"],a:1,l:"vestibular"}
+,{t:"Citologia",q:"Mitocôndrias e cloroplastos possuem DNA circular, ribossomos semelhantes aos de bactérias e se multiplicam por divisão, de modo independente da divisão celular. Esses dados sustentam a hipótese de que essas organelas:",o:["Surgiram de vírus que infectaram as primeiras células","Originaram-se de células procariontes que passaram a viver no interior de células hospedeiras, em uma relação de endossimbiose","Foram formadas a partir do núcleo","Aparecem apenas em organismos procariontes"],a:1,l:"vestibular"}
+,{t:"Metabolismo energético",q:"Durante um exercício muito intenso, as células musculares podem ficar com pouco oxigênio e passam a obter parte da energia por um processo que forma ácido lático. Esse processo é chamado de:",o:["Fotossíntese","Fermentação lática","Quimiossíntese","Fermentação alcoólica"],a:1,l:"escolar"}
+,{t:"Metabolismo energético",q:"A glicólise é a primeira etapa da degradação da glicose, comum à respiração aeróbia e à fermentação. Ela ocorre no ____ e tem saldo energético líquido de ____ ATP por molécula de glicose. Completam corretamente as lacunas:",o:["Núcleo; 36","Citosol; 2","Matriz mitocondrial; 2","Cloroplasto; 38"],a:1,l:"prova"}
+,{t:"Metabolismo energético",q:"Na fase clara da fotossíntese, a água é quebrada com o auxílio da luz. O produto liberado para a atmosfera e as substâncias que serão utilizadas na fase química (ciclo de Calvin) são, respectivamente:",o:["CO₂; glicose e água","Glicose; ATP e O₂","O₂; ATP e NADPH","N₂; DNA e RNA"],a:2,l:"prova"}
+,{t:"Metabolismo energético",q:"Na fabricação de pães, a massa cresce porque as leveduras realizam fermentação alcoólica. O crescimento da massa e o aroma característico do pão assado se devem, respectivamente, a:",o:["Liberação de O₂; formação de glicogênio","Absorção de CO₂; formação de lactato","Liberação de CO₂, que forma bolhas na massa; evaporação do etanol durante o forno","Produção de ATP; produção de celulose"],a:2,l:"prova"}
+,{t:"Metabolismo energético",q:"Folhas de uma planta foram colocadas em um frasco fechado com solução indicadora sensível à concentração de CO₂. Sob luz intensa, a concentração de CO₂ no frasco diminuiu; no escuro, aumentou. A interpretação mais adequada é:",o:["Na luz, a fotossíntese superou a respiração, consumindo CO₂ líquido; no escuro, apenas a respiração ocorreu, liberando CO₂","A planta só realiza respiração na luz","A planta só realiza fotossíntese no escuro","A planta não troca gases com o ambiente"],a:0,l:"vestibular"}
+,{t:"Metabolismo energético",q:"O cianeto bloqueia o último complexo da cadeia transportadora de elétrons, impedindo a transferência de elétrons ao oxigênio. Em células de um organismo aeróbio expostas a essa substância, espera-se:",o:["Aumento da produção de ATP pela cadeia respiratória","Queda acentuada na produção de ATP, com maior dependência da glicólise e da fermentação","Aumento da taxa de fotossíntese","Ausência de qualquer efeito sobre o metabolismo"],a:1,l:"vestibular"}
+,{t:"Metabolismo energético",q:"Em fontes hidrotermais do fundo do oceano, onde a luz solar não chega, vivem comunidades baseadas em bactérias que oxidam o gás sulfídrico (H₂S). Essas bactérias podem ser consideradas produtoras porque:",o:["Realizam fotossíntese com luz geotérmica","Alimentam-se de animais mortos","Usam a energia liberada na oxidação de compostos inorgânicos para sintetizar matéria orgânica a partir de CO₂ (quimiossíntese)","Obtêm matéria orgânica pronta por digestão extracelular"],a:2,l:"vestibular"}
+,{t:"Divisão celular",q:"Quando a pele sofre um pequeno corte, as células vizinhas se multiplicam para repor as que foram perdidas. O tipo de divisão celular responsável por esse reparo é a:",o:["Meiose","Mitose","Fecundação","Fermentação"],a:1,l:"escolar"}
+,{t:"Divisão celular",q:"Uma célula somática de uma espécie possui 2n = 8 cromossomos. Ao final da mitose e da meiose, respectivamente, cada célula-filha (mitose) e cada gameta (meiose) terão:",o:["8 e 4 cromossomos","4 e 8 cromossomos","8 e 8 cromossomos","4 e 4 cromossomos"],a:0,l:"prova"}
+,{t:"Divisão celular",q:"O crossing-over, que ocorre na prófase I da meiose, consiste na troca de segmentos entre cromátides de cromossomos homólogos. Sua principal consequência biológica é:",o:["A duplicação do número de cromossomos","A redução do número de divisões celulares","A formação de células idênticas à célula-mãe","O aumento da variabilidade genética dos gametas"],a:3,l:"prova"}
+,{t:"Divisão celular",q:"A síndrome de Down, na maioria dos casos, resulta da presença de três cópias do cromossomo 21, devido a uma falha na separação dos cromossomos durante a formação de um dos gametas. Esse erro é denominado:",o:["Crossing-over","Não disjunção","Citocinese","Replicação semiconservativa"],a:1,l:"prova"}
+,{t:"Divisão celular",q:"Uma substância impede a formação dos microtúbulos do fuso mitótico. Células de cultura tratadas com ela ficam retidas na metáfase. Isso ocorre porque, sem o fuso:",o:["O DNA deixa de ser duplicado na interfase","Os cromossomos não são puxados para os polos e as cromátides-irmãs não se separam, impedindo a passagem para a anáfase","O envelope nuclear se reorganiza imediatamente","A citocinese ocorre antes da prófase"],a:1,l:"vestibular"}
+,{t:"Divisão celular",q:"Em uma espécie com 2n = 20, o número de cromátides presentes em uma célula na metáfase da mitose e em uma célula na metáfase II da meiose é, respectivamente:",o:["20 e 10","40 e 40","20 e 20","40 e 20"],a:3,l:"vestibular"}
+,{t:"Divisão celular",q:"Mutações em genes que controlam os pontos de checagem do ciclo celular estão associadas ao desenvolvimento de câncer. Isso ocorre porque as células afetadas:",o:["Deixam de realizar a interfase","Passam a se dividir mesmo com danos no DNA ou sem os sinais adequados, formando massas de células de proliferação descontrolada","Perdem todas as mitocôndrias e morrem","Passam a realizar apenas meiose"],a:1,l:"vestibular"}
+,{t:"Genética básica",q:"A molécula de DNA é formada por duas fitas unidas pelo pareamento entre bases nitrogenadas. Em um trecho de DNA, a base que se pareia com a guanina é a:",o:["Adenina","Timina","Uracila","Citosina"],a:3,l:"escolar"}
+,{t:"Genética básica",q:"Um segmento de DNA molde apresenta a sequência TAC GGA CTT. A sequência do RNA mensageiro transcrito a partir dele será:",o:["AUG CCU GAA","ATG CCT GAA","UAC GGA CUU","TAC GGA CTT"],a:0,l:"prova"}
+,{t:"Genética básica",q:"Duas plantas de ervilha heterozigotas (Yy) para a cor da semente, em que o alelo Y (amarela) é dominante sobre y (verde), são cruzadas. A probabilidade de que um descendente tenha semente verde é de:",o:["1/2","3/4","1/4","0"],a:2,l:"prova"}
+,{t:"Genética básica",q:"Um casal de visão e pigmentação normais tem um filho albino. Sabendo que o albinismo é uma característica autossômica recessiva, os genótipos dos pais são:",o:["Ambos AA","Ambos aa","Pai AA e mãe aa","Ambos heterozigotos (Aa)"],a:3,l:"prova"}
+,{t:"Genética básica",q:"Uma mutação de ponto trocou um único nucleotídeo no DNA de um gene e, mesmo assim, a proteína produzida manteve a mesma sequência de aminoácidos. Isso é possível porque o código genético é:",o:["Universal, de modo que mutações nunca ocorrem","Degenerado (redundante): mais de um códon pode codificar o mesmo aminoácido","Exclusivo de cada espécie","Formado por quatro bases por códon"],a:1,l:"vestibular"}
+,{t:"Genética básica",q:"Em ervilhas, o alelo R (semente lisa) é dominante sobre r (semente rugosa). Uma planta de semente lisa foi cruzada com uma de semente rugosa e originou 50% de descendentes lisos e 50% rugosos. O genótipo da planta lisa era:",o:["RR","rr","Rr","Não é possível determinar"],a:2,l:"vestibular"}
+,{t:"Genética básica",q:"Bactérias cultivadas por várias gerações em meio com nitrogênio pesado (¹⁵N) foram transferidas para meio com nitrogênio leve (¹⁴N). Após uma geração, todo o DNA apresentava densidade intermediária. Esse resultado é compatível com uma replicação:",o:["Conservativa, em que a molécula original permanece intacta","Dispersiva apenas, sem fitas definidas","Semiconservativa, em que cada molécula-filha tem uma fita antiga e uma nova","Ausente, pois o DNA não se duplica"],a:2,l:"vestibular"}
+,{t:"Evolução",q:"Segundo Lamarck, o pescoço da girafa teria se alongado pelo esforço de alcançar folhas altas, e essa característica seria transmitida aos descendentes. Para Darwin, o pescoço longo é explicado principalmente por:",o:["Seleção natural de variações hereditárias preexistentes, que favoreceram a sobrevivência e a reprodução dos indivíduos com pescoço mais longo","Vontade dos indivíduos de crescer","Uso e desuso do pescoço durante a vida","Ação direta do ambiente sobre o DNA de cada girafa"],a:0,l:"escolar"}
+,{t:"Evolução",q:"As asas de morcegos e os braços humanos apresentam a mesma organização óssea básica, apesar de terem funções diferentes. Essas estruturas são consideradas:",o:["Análogas, pois têm a mesma função","Vestigiais, pois perderam a função","Homólogas, o que indica ancestral comum","Convergentes, pois surgiram de ambientes iguais"],a:2,l:"prova"}
+,{t:"Evolução",q:"As asas dos insetos e as asas das aves têm função semelhante, mas origens embrionárias distintas. Esse é um exemplo de:",o:["Homologia","Analogia, resultante de convergência adaptativa","Órgãos vestigiais","Herança de caracteres adquiridos"],a:1,l:"prova"}
+,{t:"Evolução",q:"Em uma população de besouros verdes e marrons que vivem em troncos de coloração marrom, aves predam mais os besouros verdes, por serem mais visíveis. Ao longo das gerações, espera-se que:",o:["Os besouros verdes passem a ficar marrons durante a vida","A frequência de besouros marrons aumente","A frequência de besouros verdes aumente","As duas cores desapareçam"],a:1,l:"prova"}
+,{t:"Evolução",q:"Em um hospital, o uso constante do mesmo antibiótico levou ao predomínio de bactérias resistentes. De acordo com a teoria sintética da evolução, o antibiótico:",o:["Provocou mutações dirigidas para a resistência","Atuou como agente de seleção sobre a variabilidade preexistente, originada por mutações ao acaso, favorecendo as bactérias resistentes","Ensinou as bactérias a se adaptarem","Transformou todas as bactérias em resistentes durante a vida"],a:1,l:"vestibular"}
+,{t:"Evolução",q:"Um incêndio reduziu uma grande população de flores a poucos indivíduos sobreviventes, cujas frequências alélicas eram diferentes das da população original. Nas gerações seguintes, essas novas frequências se mantiveram. Essa mudança, devida ao acaso, é denominada:",o:["Seleção natural dirigida","Deriva genética (efeito de gargalo)","Uso e desuso","Irradiação adaptativa"],a:1,l:"vestibular"}
+,{t:"Evolução",q:"Nas ilhas Galápagos, tentilhões descendentes de uma mesma linhagem ancestral apresentam bicos de formatos diferentes, associados à alimentação (sementes duras, insetos, néctar). Esse padrão exemplifica:",o:["Convergência adaptativa entre espécies sem parentesco","Irradiação adaptativa, em que uma linhagem origina espécies em diferentes nichos","Geração espontânea","Herança de caracteres adquiridos"],a:1,l:"vestibular"}
+,{t:"Ecologia",q:"Em uma lagoa, algas servem de alimento a pequenos crustáceos, que são comidos por peixes. Nessa cadeia alimentar, os crustáceos ocupam o nível trófico de:",o:["Produtores","Consumidores primários","Consumidores terciários","Decompositores"],a:1,l:"escolar"}
+,{t:"Ecologia",q:"Em uma floresta, fungos e bactérias decompõem folhas e animais mortos. A importância desses organismos para o ecossistema está em:",o:["Impedir a entrada de energia solar","Aumentar o número de predadores","Reciclar os nutrientes, devolvendo-os ao ambiente para serem reutilizados pelos produtores","Eliminar a necessidade de produtores"],a:2,l:"prova"}
+,{t:"Ecologia",q:"Os líquens resultam da associação entre um fungo e uma alga, na qual ambos se beneficiam e dependem um do outro para viver. Essa relação ecológica é denominada:",o:["Parasitismo","Competição","Predação","Mutualismo"],a:3,l:"prova"}
+,{t:"Ecologia",q:"A fixação biológica de nitrogênio, realizada por bactérias associadas às raízes de leguminosas, é importante para o ciclo do nitrogênio porque:",o:["Converte o N₂ atmosférico em compostos nitrogenados que as plantas conseguem absorver","Libera CO₂ para a fotossíntese","Destrói as proteínas do solo","Impede a decomposição da matéria orgânica"],a:0,l:"prova"}
+,{t:"Ecologia",q:"Um pesticida persistente foi detectado em baixa concentração em algas, em concentração maior em peixes pequenos e em concentração ainda maior em aves que se alimentam desses peixes. Esse padrão, conhecido como magnificação trófica, ocorre porque a substância:",o:["É rapidamente degradada pelos produtores","Não é facilmente degradada nem eliminada pelos organismos, acumulando-se ao longo da cadeia alimentar","Só é absorvida por animais herbívoros","Diminui a concentração a cada nível trófico"],a:1,l:"vestibular"}
+,{t:"Ecologia",q:"A introdução de uma espécie exótica, sem predadores naturais, em um lago reduziu as populações de espécies nativas que utilizam os mesmos recursos. Esse fato exemplifica:",o:["Mutualismo entre espécies","Competição interespecífica, que pode levar à exclusão competitiva","Protocooperação","Comensalismo"],a:1,l:"vestibular"}
+,{t:"Ecologia",q:"A queima de combustíveis fósseis libera na atmosfera carbono que estava armazenado há milhões de anos. Em termos do ciclo do carbono, isso gera desequilíbrio porque:",o:["Remove o CO₂ da atmosfera mais rápido do que as plantas o produzem","Reduz o efeito estufa","Devolve rapidamente à atmosfera carbono que estava fora do ciclo, superando a capacidade de absorção pela fotossíntese e pelos oceanos e intensificando o efeito estufa","Impede a respiração celular dos produtores"],a:2,l:"vestibular"}
+,{t:"Diversidade da vida",q:"Os vírus não possuem células e só conseguem se reproduzir dentro de células de outros seres vivos. Por isso, são classificados como:",o:["Parasitas intracelulares obrigatórios","Decompositores","Produtores fotossintetizantes","Procariontes de vida livre"],a:0,l:"escolar"}
+,{t:"Diversidade da vida",q:"Uma infecção causada por bactérias foi curada com antibiótico, mas uma gripe, causada por vírus, não melhora com o mesmo medicamento. Isso acontece porque os antibióticos:",o:["Só funcionam em plantas","Atuam sobre estruturas e processos próprios das bactérias, como a parede celular e os ribossomos bacterianos, que os vírus não possuem","Aumentam a produção de anticorpos contra vírus","São feitos de proteínas virais"],a:1,l:"prova"}
+,{t:"Diversidade da vida",q:"As leveduras, usadas na fabricação de pão e cerveja, são organismos unicelulares com núcleo delimitado, parede celular de quitina e nutrição por absorção. Elas pertencem ao grupo dos:",o:["Protozoários","Fungos","Bactérias","Algas"],a:1,l:"prova"}
+,{t:"Diversidade da vida",q:"As samambaias possuem vasos condutores de seiva, mas não produzem sementes e dependem da água para que o gameta masculino alcance o feminino. Elas pertencem ao grupo das:",o:["Briófitas","Gimnospermas","Angiospermas","Pteridófitas"],a:3,l:"prova"}
+,{t:"Diversidade da vida",q:"A malária é causada por um protozoário do gênero Plasmodium, transmitido pela picada de fêmeas de mosquitos Anopheles. Em regiões onde a doença é frequente, uma medida de controle eficaz é:",o:["Tomar antibióticos preventivamente em todas as refeições","Combater os criadouros do mosquito e proteger-se das picadas, com telas e repelentes","Evitar o contato com pessoas doentes durante o inverno","Ferver o leite antes de consumi-lo"],a:1,l:"vestibular"}
+,{t:"Diversidade da vida",q:"Bactérias podem adquirir genes de outras bactérias por conjugação, transformação e transdução, processos que não envolvem reprodução. Esses mecanismos de transferência horizontal de genes contribuem para:",o:["Impedir a variabilidade genética","A rápida disseminação de características, como a resistência a antibióticos, entre indivíduos e até entre espécies","A formação de gametas haploides","A produção de esporos de fungos"],a:1,l:"vestibular"}
+,{t:"Diversidade da vida",q:"As briófitas são pequenas e vivem em ambientes úmidos, pois dependem da água para a fecundação. As angiospermas, por sua vez, colonizaram ambientes secos. Uma característica que contribui diretamente para essa independência da água na reprodução das angiospermas é:",o:["A presença de rizoides","A formação de tubo polínico e de sementes protegidas em frutos, com polinização por vento ou animais","A ausência de vasos condutores","A reprodução exclusivamente por esporos"],a:1,l:"vestibular"}
+];
+const mem={};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return k in mem?mem[k]:null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const DEFAULT_STATE={questions:0,correct:0,quizzes:0,sims:0,levels:[],seconds:0,history:[]};
+function loadState(){
+ let s={};try{s=JSON.parse(store.get("bioludos_stats")||"{}")||{}}catch(e){s={}}
+ const st={...DEFAULT_STATE,...s};
+ if(!st.device){try{st.device=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2)).replace(/-/g,"").slice(0,8).toUpperCase()}catch(e){st.device=String(Date.now()).slice(-8)}}
+ ["questions","correct","quizzes","sims","seconds"].forEach(k=>{st[k]=Number(st[k])||0});
+ if(!Array.isArray(st.levels))st.levels=[];
+ if(!Array.isArray(st.history))st.history=[];
+ return st;
+}
+let state=loadState();
+function save(){store.set("bioludos_stats",JSON.stringify(state));renderStats()}
+
+function go(id){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));window.scrollTo({top:0,behavior:"smooth"});if(id==="estatisticas")renderStats()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.tab)));
+const summary=[
+"Biologia investiga a vida por meio de observações, hipóteses, testes e análise de evidências. Os seres vivos apresentam organização celular, metabolismo, reprodução, resposta ao ambiente e evolução.",
+"A água atua como solvente e participa de reações. Sais minerais regulam funções. Carboidratos e lipídios têm funções energéticas e estruturais; proteínas atuam como enzimas e estruturas; DNA e RNA participam da informação genética.",
+"A membrana plasmática delimita a célula e controla trocas. O núcleo abriga a maior parte do DNA. Mitocôndrias participam da respiração; ribossomos sintetizam proteínas; retículo e Golgi atuam na produção e distribuição de substâncias.",
+"Enzimas aceleram reações. A respiração celular libera energia dos nutrientes e produz ATP. A fermentação ocorre sem cadeia respiratória aeróbia. Fotossíntese usa energia luminosa para formar moléculas orgânicas.",
+"Mitose costuma gerar duas células semelhantes e auxilia crescimento e reparo. Meiose reduz à metade o número de cromossomos e contribui para variabilidade genética na reprodução sexuada.",
+"Genes são segmentos de DNA. Cromossomos organizam o material genético. A expressão gênica envolve transcrição e tradução, processos que participam da produção de proteínas.",
+"A evolução das populações ocorre ao longo das gerações. Mutações e recombinação geram variabilidade; seleção natural, deriva genética e fluxo gênico alteram frequências gênicas.",
+"Ecologia estuda relações entre organismos e ambiente. Energia flui pelos níveis tróficos, enquanto matéria circula em ciclos. Populações interagem por competição, predação, mutualismo e outras relações.",
+"Vírus são acelulares e dependem de células hospedeiras para reprodução. Bactérias são procariontes; protistas incluem grupos diversos; fungos são heterótrofos por absorção; plantas são fotossintetizantes; animais são heterótrofos."
+];
+function showTopic(i){let e=document.getElementById("summary"+i);e.hidden=!e.hidden}
+function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function getQuestions(level,topic,count){
+ const pool=bank.filter(q=>q.l===level);
+ if(topic==="todos")return shuffle(pool).slice(0,count);
+ const same=shuffle(pool.filter(q=>q.t===topic));
+ if(same.length>=count)return same.slice(0,count);
+ // Falta questão neste nível: completa SOMENTE com o mesmo assunto em níveis vizinhos.
+ const order={escolar:["prova","vestibular"],prova:["escolar","vestibular"],vestibular:["prova","escolar"]}[level];
+ let extra=[];
+ order.forEach(l=>{extra=extra.concat(shuffle(bank.filter(q=>q.t===topic&&q.l===l)))});
+ return [...same,...extra].slice(0,count);
+}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim()}
+function showMsg(id,t){const e=document.getElementById(id);if(e)e.textContent=t||""}
+const runs={sim:null,quiz:null};
+function renderQuestions(area,qs,type,level){
+ qs=qs.map(q=>{const idx=shuffle(q.o.map((_,k)=>k));return {...q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)}});
+ runs[type]={qs,level,done:false};
+ const label=type==="sim"?"Simulado"+(level?" · "+LEVELNAME[level]:""):"Quiz";
+ area.innerHTML=`<div class="panel"><div class="row"><h3>${label} · ${qs.length} questões</h3><span class="tag" id="prog-${type}">0 / ${qs.length} respondidas</span></div>
+ <div id="qs-${type}">${qs.map((q,i)=>`<div class="question"><h4>${i+1}. ${q.q}</h4>${q.o.map((o,j)=>`<label class="option" data-q="${i}" data-o="${j}"><input type="radio" name="${type}q${i}" value="${j}">${String.fromCharCode(65+j)}) ${o}</label>`).join("")}</div>`).join("")}</div>
+ <div style="margin-top:16px"><button class="btn" type="button" id="finish-${type}" onclick="finishRun('${type}')">Finalizar e ver gabarito</button></div>
+ <p class="small" id="warn-${type}" style="color:#ffb29f;margin:10px 0 0"></p><div id="result-${type}"></div></div>`;
+ area.onchange=()=>updateProgress(type);
+ area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function updateProgress(type){
+ const run=runs[type];if(!run)return;
+ const n=document.querySelectorAll(`#qs-${type} input:checked`).length;
+ const t=document.getElementById("prog-"+type);if(t)t.textContent=n+" / "+run.qs.length+" respondidas";
+ showMsg("warn-"+type,"");
+}
+function startSim(){
+ const level=document.getElementById("simLevel").value;
+ const topic=document.getElementById("simTopic").value;
+ const count=Number(document.getElementById("simCount").value);
+ const qs=getQuestions(level,topic,count);
+ const mixed=qs.filter(q=>q.l!==level).length;
+ const parts=[];
+ if(mixed)parts.push("Este assunto tem poucas questões no "+LEVELNAME[level].toLowerCase()+"; completei com "+mixed+" do mesmo assunto em outro nível.");
+ if(qs.length<count)parts.push("Há apenas "+qs.length+" questões "+(topic==="todos"?"deste nível":"sobre "+topic)+" nesta versão; o simulado usa todas elas.");
+ showMsg("simMsg",parts.join(" "));
+ renderQuestions(document.getElementById("simArea"),qs,"sim",level);
+}
+const HINTS=[[/organela|celul|membrana|osmose|ribossom|nucleo|mitocond/,"Citologia"],[/fotossint|respira|atp|fermenta|metabol|energ/,"Metabolismo energético"],[/mitose|meiose|ciclo celular|divisao|cromossom/,"Divisão celular"],[/dna|rna|gene|mendel|heredit|traducao|transcricao|proteina/,"Genética básica"],[/evolu|darwin|selecao|especia|adapta/,"Evolução"],[/ecolog|cadeia|trofic|ciclo|ecossistema|populac|ambiente/,"Ecologia"],[/virus|bacteri|fungo|planta|animal|protista|diversidade/,"Diversidade da vida"],[/agua|carboidrat|lipid|vitamin|enzima|bioquim|proteina/,"Bioquímica celular"],[/metodo|origem|vida|nivel|cientific/,"Fundamentos da Biologia"]];
+function startQuiz(){
+ const requested=Number(document.getElementById("quizCount").value);
+ const custom=norm(document.getElementById("customTopic").value);
+ const selected=document.getElementById("quizTopic").value;
+ let chosen=[],pool=[];
+ if(custom){
+  const byName=topics.map(x=>x[0]).filter(n=>{const nn=norm(n);return nn.includes(custom)||custom.includes(nn)});
+  const byHint=HINTS.filter(h=>h[0].test(custom)).map(h=>h[1]);
+  chosen=[...new Set([...byName,...byHint])];
+  if(chosen.length)pool=bank.filter(q=>chosen.includes(q.t));
+  else{
+   const toks=custom.split(" ").filter(t=>t.length>=4).map(t=>t.slice(0,Math.max(4,t.length-2)));
+   pool=bank.filter(q=>{const qq=norm(q.q);return toks.some(k=>qq.includes(k))});
+   chosen=[...new Set(pool.map(q=>q.t))];
+  }
+ }else{chosen=[selected];pool=bank.filter(q=>q.t===selected)}
+ if(!pool.length){showMsg("quizMsg","Não encontrei esse assunto no banco desta versão. Escolha um dos temas da lista ou tente outro termo (ex.: mitose, fotossíntese, DNA).");return}
+ const qs=shuffle(pool).slice(0,requested);
+ let msg="Assunto: "+chosen.join(" + ")+".";
+ if(pool.length<requested)msg+=" Há apenas "+pool.length+" questões sobre esse assunto; o quiz usa todas elas.";
+ showMsg("quizMsg",msg);
+ renderQuestions(document.getElementById("quizArea"),qs,"quiz","");
+}
+function finishRun(type){
+ const run=runs[type];
+ if(!run||run.done)return;
+ const box=document.getElementById("qs-"+type);
+ if(!box)return;
+ const chosen=run.qs.map((q,i)=>{const v=box.querySelector(`input[name="${type}q${i}"]:checked`);return v?Number(v.value):-1});
+ const answered=chosen.filter(c=>c>=0).length;
+ if(!answered){showMsg("warn-"+type,"Responda pelo menos uma questão antes de finalizar.");return}
+ run.done=true;
+ let score=0,html="";
+ run.qs.forEach((q,i)=>{
+  const ok=chosen[i]===q.a;if(ok)score++;
+  box.querySelectorAll(`label[data-q="${i}"]`).forEach(lb=>{const j=Number(lb.dataset.o);lb.classList.toggle("ok",j===q.a);lb.classList.toggle("no",j===chosen[i]&&j!==q.a)});
+  const mine=chosen[i]<0?"em branco":String.fromCharCode(65+chosen[i]);
+  html+=`<p class="keyline"><b>${i+1}.</b> ${ok?"<span class='correct'>ACERTOU</span>":"<span class='wrong'>"+(chosen[i]<0?"EM BRANCO":"ERROU")+"</span>"} — Sua resposta: <b>${mine}</b> · Gabarito: <b>${String.fromCharCode(65+q.a)}</b></p>`;
+ });
+ state.questions+=answered;state.correct+=score;
+ if(type==="sim"){state.sims++;state.levels.push(run.level)}else state.quizzes++;
+ const d=new Date();
+ state.history.push({type,level:run.level,score,total:run.qs.length,date:d.toLocaleDateString("pt-BR")+" "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})});
+ if(state.history.length>30)state.history=state.history.slice(-30);
+ save();
+ box.querySelectorAll("input").forEach(x=>x.disabled=true);
+ const fb=document.getElementById("finish-"+type);fb.disabled=true;fb.textContent="Finalizado ✓";
+ const again=type==="sim"?"startSim()":"startQuiz()";
+ const res=document.getElementById("result-"+type);
+ res.innerHTML=`<div class="result"><strong>Resultado: ${score} de ${run.qs.length}</strong><br><span class="small">Aproveitamento: ${Math.round(score/run.qs.length*100)}% · Respondidas: ${answered}/${run.qs.length}</span></div><div class="panel"><h3>Gabarito</h3>${html}<div class="row" style="margin-top:14px"><button class="btn" type="button" onclick="${again}">Fazer outro</button><button class="btn outline" type="button" onclick="window.print()">Imprimir resultado</button><button class="btn outline" type="button" onclick="go('estatisticas')">Ver estatísticas</button></div></div>`;
+ res.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+const KB=[
+{id:"mitose",t:"Mitose",k:"mitose,mitoses,prófase,metáfase,anáfase,telófase,citocinese",a:"Mitose é a divisão celular que origina 2 células-filhas geneticamente idênticas à célula-mãe, com o mesmo número de cromossomos. Serve para crescimento, renovação de tecidos e reparo; em unicelulares, é forma de reprodução.\nEtapas:\n• Prófase: cromossomos se condensam e o envelope nuclear se desfaz.\n• Metáfase: cromossomos alinhados no equador da célula.\n• Anáfase: cromátides-irmãs se separam e vão para polos opostos.\n• Telófase: núcleos se reorganizam; a citocinese divide o citoplasma.",r:"meiose,ciclo,dna"},
+{id:"meiose",t:"Meiose",k:"meiose,meioses,crossing over,gametas,haploide,gametogenese,esporos",a:"Meiose é a divisão que forma 4 células haploides (n) a partir de uma diploide (2n), em duas divisões seguidas.\n• Meiose I (reducional): separa os cromossomos homólogos.\n• Meiose II (equacional): separa as cromátides-irmãs.\nO crossing-over (troca de trechos entre homólogos) e a segregação independente geram variabilidade genética. Forma gametas em animais e esporos em plantas.",r:"mitose,genes,evolucao"},
+{id:"ciclo",t:"Ciclo celular",k:"ciclo celular,interfase,fase s,checkpoint,pontos de checagem,cancer,tumor",a:"O ciclo celular alterna interfase e divisão.\nInterfase: G1 (crescimento), S (duplicação do DNA) e G2 (preparo para dividir). Depois vêm a mitose (M) e a citocinese.\nPontos de checagem verificam danos no DNA; falhas nesse controle podem levar a divisão descontrolada e a tumores (câncer).",r:"mitose,meiose,dna"},
+{id:"fotossintese",t:"Fotossíntese",k:"fotossíntese,fotossintese,clorofila,cloroplasto,cloroplastos,ciclo de calvin,fase clara,fase química,autotrofo,autótrofos",a:"Na fotossíntese, seres autótrofos (plantas, algas, cianobactérias) convertem energia luminosa em energia química, produzindo glicose.\nEquação simplificada: 6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂.\n• Fase clara (tilacoides): a luz forma ATP e NADPH e a água é quebrada, liberando O₂.\n• Fase química / ciclo de Calvin (estroma): ATP e NADPH fixam o CO₂ e formam açúcares.",r:"respiracao,atp,cadeia"},
+{id:"respiracao",t:"Respiração celular",k:"respiração celular,respiracao celular,respiração aeróbia,respiracao aerobia,glicólise,glicolise,ciclo de krebs,krebs,cadeia respiratória,cadeia transportadora,fosforilação oxidativa,respiração,respiracao,mitocôndria,mitocondria",a:"A respiração celular aeróbia degrada a glicose para produzir ATP, em 3 etapas:\n• Glicólise (citosol): glicose → 2 piruvatos, com saldo de 2 ATP.\n• Ciclo de Krebs (matriz mitocondrial): libera CO₂ e forma coenzimas reduzidas (NADH, FADH₂).\n• Cadeia transportadora de elétrons (cristas mitocondriais): o O₂ é o aceptor final de elétrons e forma água; é aqui que se produz a maior parte do ATP.\nSaldo total aproximado: 30 a 38 ATP por glicose, conforme o livro adotado.",r:"fermentacao,atp,fotossintese"},
+{id:"fermentacao",t:"Fermentação",k:"fermentação,fermentacao,fermentação lática,fermentacao latica,fermentação alcoólica,fermentacao alcoolica,anaeróbia,anaerobia,anaeróbio,levedura",a:"Fermentação é a degradação parcial da glicose sem oxigênio, com saldo de apenas 2 ATP (os da glicólise).\n• Lática: piruvato → ácido lático (bactérias do iogurte; músculos em esforço intenso).\n• Alcoólica: piruvato → etanol + CO₂ (leveduras: pão, cerveja, vinho).\nÉ bem menos rendosa que a respiração aeróbia.",r:"respiracao,atp,fungos"},
+{id:"atp",t:"ATP",k:"atp,adenosina trifosfato,moeda energética,energia da célula",a:"ATP (adenosina trifosfato) é a ‘moeda energética’ da célula. A quebra da ligação do último fosfato libera energia usada em transporte ativo, contração muscular, síntese de moléculas e outros processos.\nÉ regenerado o tempo todo (ADP + Pi → ATP) na respiração, na fermentação e na fotossíntese.",r:"respiracao,fotossintese,enzima"},
+{id:"enzima",t:"Enzimas",k:"enzima,enzimas,catalisador,sítio ativo,sitio ativo,substrato,chave fechadura,desnaturação,energia de ativação",a:"Enzimas são, em geral, proteínas que aceleram reações químicas diminuindo a energia de ativação, sem serem consumidas.\nSão específicas: o substrato se encaixa no sítio ativo (modelo chave-fechadura / ajuste induzido).\nTemperatura e pH fora da faixa ótima podem desnaturar a enzima (muda sua forma 3D) e reduzir a atividade.",r:"proteinas,atp,respiracao"},
+{id:"dna",t:"DNA",k:"dna,ácido desoxirribonucleico,dupla hélice,nucleotídeo,nucleotideos,bases nitrogenadas,replicação,replicacao,ácidos nucleicos,acidos nucleicos",a:"DNA é o ácido nucleico que guarda a informação genética. É formado por nucleotídeos (desoxirribose + fosfato + base A, T, C ou G) em dupla-hélice. A pareia com T e C com G (complementaridade).\nNa replicação (semiconservativa), cada fita serve de molde para uma nova; assim, cada molécula-filha tem uma fita antiga e outra nova.",r:"rna,sintese,genes"},
+{id:"rna",t:"RNA",k:"rna,ácido ribonucleico,rnam,rnat,rnar,rna mensageiro,rna transportador,rna ribossômico,uracila",a:"RNA geralmente tem fita simples, ribose no lugar da desoxirribose e uracila (U) no lugar da timina. Tipos principais:\n• RNAm (mensageiro): leva a mensagem do DNA aos ribossomos.\n• RNAt (transportador): traz os aminoácidos.\n• RNAr (ribossômico): compõe os ribossomos.",r:"dna,sintese,organelas"},
+{id:"sintese",t:"Síntese de proteínas",k:"síntese de proteínas,sintese de proteinas,transcrição,transcricao,tradução,traducao,códon,codon,anticódon,código genético,codigo genetico,expressão gênica,expressao genica",a:"Fluxo da informação: DNA → RNA → proteína.\n• Transcrição (núcleo, em eucariontes): o DNA serve de molde para formar o RNAm.\n• Tradução (ribossomos): cada códon (3 bases) do RNAm é lido; o RNAt, com o anticódon correspondente, traz o aminoácido. Os aminoácidos se unem por ligações peptídicas e formam a proteína.\nO código genético é quase universal e redundante (vários códons para o mesmo aminoácido).",r:"dna,rna,proteinas"},
+{id:"genes",t:"Genes e cromossomos",k:"gene,genes,cromossomo,cromossomos,genoma,cariótipo,cariotipo,diploide,homólogos,homologos,alelo,alelos",a:"Gene é um segmento de DNA com a informação para uma característica (por exemplo, uma proteína). Cromossomos são moléculas de DNA associadas a proteínas; o conjunto deles forma o cariótipo.\nCélulas diploides (2n) têm pares de cromossomos homólogos; haploides (n) têm um de cada par. Alelos são formas diferentes de um mesmo gene. Na espécie humana, 2n = 46.",r:"dna,mendel,meiose"},
+{id:"mendel",t:"Primeira lei de Mendel",k:"mendel,primeira lei,lei da segregação,hereditariedade,dominante,recessivo,heterozigoto,homozigoto,genótipo,genotipo,fenótipo,fenotipo,cruzamento,ervilhas",a:"Mendel (trabalhando com ervilhas) concluiu que cada característica é determinada por um par de fatores (alelos) que se separam na formação dos gametas: 1ª Lei, da segregação.\n• Genótipo: constituição genética (AA, Aa, aa). Fenótipo: característica manifestada.\n• O alelo dominante aparece no heterozigoto; o recessivo só aparece em homozigose.\nCruzamento Aa × Aa: genótipos 1 AA : 2 Aa : 1 aa; fenótipos 3 dominantes : 1 recessivo.",r:"genes,meiose,dna"},
+{id:"membrana",t:"Membrana plasmática e transporte",k:"membrana plasmática,membrana plasmatica,membrana,transporte,difusão,difusao,transporte ativo,mosaico fluido,fosfolipídio,permeabilidade seletiva,endocitose,exocitose,fagocitose,pinocitose",a:"A membrana plasmática (modelo do mosaico fluido) é uma bicamada de fosfolipídios com proteínas e tem permeabilidade seletiva.\n• Transporte passivo (sem gasto de ATP, a favor do gradiente): difusão simples, difusão facilitada e osmose.\n• Transporte ativo (contra o gradiente, com gasto de ATP): ex. bomba de sódio e potássio.\n• Partículas grandes: endocitose (fagocitose, pinocitose) e exocitose.",r:"osmose,organelas,lipidios"},
+{id:"osmose",t:"Osmose",k:"osmose,hipotônico,hipotonico,hipertônico,hipertonico,isotônico,isotonico,túrgida,turgida,plasmólise,plasmolise",a:"Osmose é a passagem de água por uma membrana semipermeável, do meio hipotônico (menos soluto) para o hipertônico (mais soluto).\n• Célula animal em meio hipotônico: ganha água e pode estourar (lise). Em hipertônico: perde água e murcha.\n• Célula vegetal em hipotônico: fica túrgida (a parede protege). Em hipertônico: sofre plasmólise.",r:"membrana,celanimalveg,agua"},
+{id:"organelas",t:"Organelas celulares",k:"organela,organelas,ribossomo,ribossomos,retículo endoplasmático,reticulo endoplasmatico,complexo golgiense,golgi,lisossomo,lisossomos,vacúolo,vacuolo,centríolo,centriolo,peroxissomo,núcleo,nucleo,nucléolo,nucleolo,citoplasma",a:"Principais estruturas da célula:\n• Núcleo: guarda o DNA e controla a célula.\n• Ribossomos: síntese de proteínas.\n• Retículo endoplasmático rugoso: produz e processa proteínas; liso: lipídios e desintoxicação.\n• Complexo golgiense: modifica, empacota e distribui substâncias.\n• Lisossomos: digestão intracelular.\n• Mitocôndrias: respiração celular (ATP).\n• Cloroplastos (vegetais): fotossíntese.\n• Vacúolo: armazenamento e equilíbrio hídrico.\n• Centríolos: formam cílios, flagelos e fuso (animais).",r:"respiracao,fotossintese,celanimalveg"},
+{id:"procarionte",t:"Procariontes e eucariontes",k:"procarionte,procariontes,procariota,eucarionte,eucariontes,eucariota,célula procariótica,celula procariotica,célula eucariótica,celula eucariotica,nucleoide,nucleóide",a:"• Procariontes (bactérias e arqueias): sem núcleo organizado (o DNA fica no nucleoide) e sem organelas membranosas, mas com ribossomos.\n• Eucariontes (protistas, fungos, plantas e animais): DNA dentro do núcleo, delimitado por envelope nuclear, e organelas membranosas.",r:"bacterias,organelas,celanimalveg"},
+{id:"celanimalveg",t:"Célula animal × vegetal",k:"célula animal,celula animal,célula vegetal,celula vegetal,parede celular,celulose",a:"• Célula vegetal: parede celular de celulose, cloroplastos e grande vacúolo central.\n• Célula animal: sem parede celular, geralmente com centríolos e vacúolos pequenos.\nAmbas têm membrana plasmática, núcleo, mitocôndrias e ribossomos.",r:"organelas,procarionte,osmose"},
+{id:"citologia",t:"Teoria celular",k:"teoria celular,citologia,o que é célula,unidade básica da vida,unidade basica",a:"Teoria celular: (1) todos os seres vivos são formados por células; (2) a célula é a unidade estrutural e funcional da vida; (3) toda célula se origina de outra célula.\nExceção discutida: vírus, que são acelulares.",r:"procarionte,organelas,virus"},
+{id:"agua",t:"Água e sais minerais",k:"água,agua,sais minerais,solvente,íons,ions,minerais,calor específico",a:"A água é o solvente universal da célula, participa de reações (como a hidrólise), transporta substâncias e regula a temperatura (alto calor específico).\nSais minerais atuam como íons ou compõem estruturas: Na⁺ e K⁺ no impulso nervoso, Ca²⁺ em ossos e contração muscular, ferro na hemoglobina, magnésio na clorofila.",r:"carboidratos,proteinas,osmose"},
+{id:"carboidratos",t:"Carboidratos",k:"carboidrato,carboidratos,glicose,amido,glicogênio,glicogenio,celulose,quitina,monossacarídeo,polissacarídeo,açúcar,acucar",a:"Carboidratos têm função principalmente energética e também estrutural.\n• Monossacarídeos: glicose, frutose.\n• Dissacarídeos: sacarose, lactose.\n• Polissacarídeos: amido (reserva vegetal), glicogênio (reserva animal), celulose (parede vegetal) e quitina (fungos e artrópodes).",r:"lipidios,proteinas,respiracao"},
+{id:"lipidios",t:"Lipídios",k:"lipídio,lipidios,lipídios,gordura,colesterol,fosfolipídio,esteroide,cera,triglicerídeo,óleo",a:"Lipídios são pouco solúveis em água. Funções: reserva de energia (triglicerídeos), isolamento térmico, estrutura das membranas (fosfolipídios) e origem de hormônios esteroides (a partir do colesterol). As ceras impermeabilizam superfícies.",r:"carboidratos,membrana,proteinas"},
+{id:"proteinas",t:"Proteínas",k:"proteína,proteina,proteínas,proteinas,aminoácido,aminoacido,aminoácidos,ligação peptídica,ligacao peptidica,peptídica,anticorpo,colágeno",a:"Proteínas são polímeros de aminoácidos unidos por ligações peptídicas. Funções: enzimas, estrutura (colágeno, queratina), transporte (hemoglobina), defesa (anticorpos), contração (actina e miosina) e hormônios (insulina).\nA forma 3D define a função; calor ou pH extremo podem desnaturá-las.",r:"enzima,sintese,carboidratos"},
+{id:"vitaminas",t:"Vitaminas",k:"vitamina,vitaminas,avitaminose,escorbuto,vitamina c",a:"Vitaminas são compostos orgânicos necessários em pequenas quantidades, geralmente obtidos da dieta, e que atuam muitas vezes como coenzimas.\nHidrossolúveis: complexo B e C. Lipossolúveis: A, D, E e K.\nA falta causa avitaminoses (ex.: vitamina C → escorbuto).",r:"enzima,agua,lipidios"},
+{id:"evolucao",t:"Evolução e seleção natural",k:"evolução,evolucao,seleção natural,selecao natural,darwin,lamarck,adaptação,adaptacao,uso e desuso,neodarwinismo,mutação,mutacao,variabilidade,deriva genética,fluxo gênico",a:"Lamarck propôs uso e desuso e herança de caracteres adquiridos (ideia refutada). Darwin e Wallace propuseram a seleção natural:\n1) há variação entre indivíduos; 2) algumas variações hereditárias aumentam sobrevivência e reprodução; 3) essas variações se tornam mais frequentes ao longo das gerações.\nA teoria sintética (neodarwinismo) explica a variabilidade por mutação e recombinação, e inclui deriva genética e fluxo gênico. A evolução atua sobre populações, não sobre indivíduos.",r:"especiacao,evidencias,meiose"},
+{id:"especiacao",t:"Especiação",k:"especiação,especiacao,isolamento geográfico,isolamento reprodutivo,espécie,especie,irradiação adaptativa,convergência adaptativa",a:"Espécie: grupo de populações que se cruzam e geram descendentes férteis.\nNa especiação, uma barreira (em geral geográfica) isola populações; com o tempo, mutações e seleção acumulam diferenças até haver isolamento reprodutivo.\nIrradiação adaptativa: uma linhagem origina espécies em vários nichos. Convergência adaptativa: estruturas semelhantes em grupos distintos sob pressões parecidas.",r:"evolucao,evidencias,niveis_eco"},
+{id:"evidencias",t:"Evidências da evolução",k:"evidências evolutivas,evidencias evolutivas,fóssil,fossil,fósseis,homologia,analogia,órgãos homólogos,orgaos homologos,órgãos vestigiais,orgaos vestigiais",a:"Evidências da evolução: fósseis, órgãos homólogos (mesma origem, funções diferentes: braço humano e asa de morcego), órgãos análogos (função semelhante, origem diferente: asa de inseto e de ave), órgãos vestigiais, semelhanças embriológicas e moleculares (DNA e proteínas).",r:"evolucao,especiacao,dna"},
+{id:"cadeia",t:"Cadeias, teias e fluxo de energia",k:"cadeia alimentar,cadeias alimentares,teia alimentar,nível trófico,nivel trofico,níveis tróficos,produtor,produtores,consumidor,consumidores,decompositor,decompositores,pirâmide,piramide,pirâmide de energia,biomassa,fluxo de energia",a:"Produtores (autótrofos) formam a base; depois vêm consumidores primários (herbívoros), secundários, terciários… e decompositores, que reciclam a matéria.\nA energia flui em sentido único e diminui a cada nível (em média ~10% passa ao nível seguinte), por isso as pirâmides de energia são sempre decrescentes. A matéria, ao contrário, circula.",r:"ciclos,relacoes,niveis_eco"},
+{id:"ciclos",t:"Ciclos biogeoquímicos",k:"ciclo do carbono,ciclo do nitrogênio,ciclo do nitrogenio,ciclo da água,ciclos biogeoquímicos,ciclos biogeoquimicos,fixação de nitrogênio,efeito estufa,nitrificação",a:"Ciclos biogeoquímicos reciclam a matéria.\n• Carbono: a fotossíntese fixa CO₂; respiração, decomposição e queima devolvem CO₂.\n• Nitrogênio: bactérias fixadoras (ex.: em raízes de leguminosas) transformam N₂ em amônia; a nitrificação gera nitratos, absorvidos pelas plantas; desnitrificantes devolvem N₂ à atmosfera.\n• Água: evaporação, condensação, precipitação e transpiração.\nO excesso de CO₂ intensifica o efeito estufa.",r:"cadeia,fotossintese,bacterias"},
+{id:"relacoes",t:"Relações ecológicas",k:"relações ecológicas,relacoes ecologicas,mutualismo,comensalismo,parasitismo,predação,predacao,competição,competicao,protocooperação,amensalismo,herbivoria",a:"Harmônicas: mutualismo (ambos ganham e dependem: líquen), protocooperação (ambos ganham, sem dependência), comensalismo (um ganha, o outro não é afetado).\nDesarmônicas: predação, parasitismo (um se beneficia à custa do outro), competição e amensalismo (um é inibido sem benefício ao outro).",r:"cadeia,niveis_eco,fungos"},
+{id:"niveis_eco",t:"Níveis ecológicos",k:"ecologia,população,populacao,comunidade,ecossistema,biosfera,habitat,nicho ecológico,nicho ecologico,bioma,níveis ecológicos",a:"Ecologia estuda as relações dos seres vivos entre si e com o ambiente.\nNíveis: indivíduo → população (mesma espécie, mesmo local) → comunidade (todas as populações) → ecossistema (comunidade + ambiente físico) → bioma → biosfera.\nHabitat é o ‘endereço’ da espécie; nicho ecológico é seu ‘modo de vida’ (o papel que ela desempenha).",r:"cadeia,relacoes,ciclos"},
+{id:"virus",t:"Vírus",k:"vírus,virus,virion,capsídeo,capsideo,bacteriófago,bacteriofago,hiv,covid,dengue,gripe,vacina,retrovírus",a:"Vírus são acelulares: material genético (DNA ou RNA) envolto por capsídeo de proteína (alguns têm envelope). São parasitas intracelulares obrigatórios: só se replicam dentro de células hospedeiras, usando a maquinaria delas.\nCausam gripe, dengue, covid-19 e AIDS (o HIV é um retrovírus). Antibióticos não atuam contra vírus; vacinas previnem muitas viroses.",r:"bacterias,citologia,dna"},
+{id:"bacterias",t:"Bactérias",k:"bactéria,bacteria,bactérias,bacterias,antibiótico,antibiotico,arqueia,arqueias,cianobactéria,cianobacteria,peptidoglicano",a:"Bactérias são procariontes unicelulares, com parede de peptidoglicano, DNA circular no nucleoide e, às vezes, plasmídeos, cápsula e flagelos. Reproduzem-se por divisão binária e trocam genes por conjugação, transformação e transdução.\nPodem ser decompositoras, fotossintetizantes (cianobactérias), fixadoras de N₂ ou patogênicas (tuberculose, cólera). O uso inadequado de antibióticos seleciona bactérias resistentes.",r:"procarionte,virus,ciclos"},
+{id:"fungos",t:"Fungos",k:"fungo,fungos,levedura,leveduras,cogumelo,mofo,hifa,hifas,micélio,micelio,micose,líquen,liquen,micorriza",a:"Fungos são eucariontes heterótrofos por absorção, com parede de quitina e reserva de glicogênio. Podem ser unicelulares (leveduras) ou multicelulares (hifas formando o micélio).\nAtuam como decompositores, na produção de alimentos e de antibióticos (penicilina) e causam micoses. Líquen = fungo + alga/cianobactéria (mutualismo); micorriza = fungo + raiz.",r:"fermentacao,relacoes,bacterias"},
+{id:"protistas",t:"Protistas",k:"protista,protistas,protozoário,protozoario,protozoários,alga,algas,ameba,plasmódio,plasmodio,malária,malaria,giárdia,giardia,trypanosoma,doença de chagas,doenca de chagas,fitoplâncton,fitoplancton",a:"Protistas são eucariontes, em geral unicelulares, de grupos variados.\n• Protozoários (heterótrofos): amebas, ciliados, flagelados e parasitas como Plasmodium (malária), Trypanosoma cruzi (doença de Chagas) e Giardia.\n• Algas (autótrofas): formam o fitoplâncton, base das cadeias aquáticas e grande fonte de O₂.",r:"fotossintese,cadeia,fungos"},
+{id:"plantas",t:"Plantas",k:"planta,plantas,briófita,briofita,musgo,pteridófita,pteridofita,samambaia,gimnosperma,angiosperma,flor,fruto,semente,vegetal,vegetais,xilema,floema",a:"Plantas são eucariontes, multicelulares e autótrofas fotossintetizantes. Grupos:\n• Briófitas: sem vasos condutores (musgos).\n• Pteridófitas: com vasos, sem sementes (samambaias).\n• Gimnospermas: sementes sem fruto (pinheiros).\n• Angiospermas: flores, frutos e sementes (grupo mais diverso).\nVasos condutores: xilema (seiva bruta) e floema (seiva elaborada).",r:"fotossintese,celanimalveg,animais"},
+{id:"animais",t:"Animais",k:"animal,animais,vertebrado,vertebrados,invertebrado,invertebrados,porífero,porifero,cnidário,cnidario,artrópode,artropode,molusco,mamífero,mamifero,réptil,reptil,anfíbio,anfibio,ave,aves,peixe,peixes",a:"Animais são eucariontes, multicelulares, heterótrofos por ingestão e sem parede celular.\n• Invertebrados: poríferos, cnidários, platelmintos, nematódeos, anelídeos, moluscos, artrópodes e equinodermos.\n• Vertebrados: peixes, anfíbios, répteis, aves e mamíferos.\nMamíferos têm pelos e glândulas mamárias; aves, penas e ovos com casca.",r:"plantas,evolucao,celanimalveg"},
+{id:"metodo",t:"Método científico",k:"método científico,metodo cientifico,hipótese,hipotese,teoria,experimento,variável,variavel,grupo controle,lei científica,observação",a:"Etapas comuns: observação → problema → hipótese (explicação testável) → experimento (com grupo controle e variáveis controladas) → análise de dados → conclusão e divulgação.\nTeoria científica é uma explicação ampla, sustentada por muitas evidências — não é ‘palpite’.",r:"origem,caract,niveis_org"},
+{id:"origem",t:"Origem da vida",k:"origem da vida,abiogênese,abiogenese,biogênese,biogenese,pasteur,redi,miller,urey,sopa primordial,hipótese autotrófica,hipótese heterotrófica,panspermia,coacervado,geração espontânea",a:"A abiogênese (geração espontânea) foi refutada por Redi (carne e moscas) e Pasteur (frascos ‘pescoço de cisne’), consolidando a biogênese: vida vem de vida.\nSobre a origem da vida na Terra, Oparin e Haldane propuseram a formação de moléculas orgânicas na atmosfera primitiva; Miller e Urey reproduziram essas condições em laboratório (1953).\nHipótese heterotrófica: os primeiros seres eram heterótrofos fermentadores; depois surgiram os autótrofos e a respiração aeróbia.",r:"metodo,evolucao,caract"},
+{id:"niveis_org",t:"Níveis de organização",k:"nível de organização,nivel de organizacao,níveis de organização,niveis de organizacao,átomo,atomo,molécula,molecula,tecido,órgão,orgao,sistema",a:"Do mais simples ao mais complexo: átomo → molécula → organela → célula → tecido → órgão → sistema → organismo → população → comunidade → ecossistema → biosfera.",r:"caract,citologia,niveis_eco"},
+{id:"caract",t:"Características dos seres vivos",k:"seres vivos,características dos seres vivos,caracteristicas dos seres vivos,o que é vida,o que e vida,metabolismo,homeostase",a:"Seres vivos: são formados por células (os vírus são um caso à parte), têm metabolismo, respondem a estímulos, mantêm a homeostase, crescem, reproduzem-se, possuem material genético (DNA) e evoluem como populações.",r:"niveis_org,metodo,virus"},
+{id:"quimio",t:"Quimiossíntese",k:"quimiossíntese,quimiossintese,quimiossintetizante,bactérias nitrificantes",a:"Na quimiossíntese, alguns procariontes (como bactérias nitrificantes) obtêm energia oxidando substâncias inorgânicas (amônia, H₂S, ferro) em vez de usar luz, e a empregam para produzir matéria orgânica a partir de CO₂. São autótrofos quimiossintetizantes.",r:"fotossintese,bacterias,ciclos"}
+];
+const TOPIC_REL=[["caract","metodo","origem","niveis_org"],["agua","carboidratos","lipidios","proteinas"],["membrana","organelas","procarionte","osmose"],["atp","respiracao","fotossintese","enzima"],["mitose","meiose","ciclo"],["dna","sintese","genes","mendel"],["evolucao","especiacao","evidencias"],["cadeia","ciclos","relacoes","niveis_eco"],["virus","bacterias","fungos","plantas"]];
+const CMP=[
+{a:"mitose",b:"meiose",t:"Mitose × Meiose",x:"• Divisões: 1 × 2.\n• Células-filhas: 2 × 4.\n• Cromossomos: 2n → 2n (iguais) × 2n → n (reduzido).\n• Variabilidade: baixa (clones) × alta (crossing-over e segregação independente).\n• Função: crescimento, reparo e reprodução assexuada × formação de gametas ou esporos.\n• Pareamento de homólogos: não ocorre × ocorre na prófase I."},
+{a:"dna",b:"rna",t:"DNA × RNA",x:"• Açúcar: desoxirribose × ribose.\n• Bases: A, T, C, G × A, U, C, G.\n• Fitas: dupla × geralmente simples.\n• Função: guarda a informação genética × participa da síntese de proteínas (RNAm, RNAt, RNAr)."},
+{a:"fotossintese",b:"respiracao",t:"Fotossíntese × Respiração",x:"• Energia: armazena (luz → química) × libera (glicose → ATP).\n• Reagentes: CO₂ + H₂O × glicose + O₂.\n• Produtos: glicose + O₂ × CO₂ + H₂O + ATP.\n• Organela: cloroplasto × mitocôndria (e citosol).\n• Quem faz: autótrofos fotossintetizantes × praticamente todos os seres vivos aeróbios."},
+{a:"fermentacao",b:"respiracao",t:"Respiração aeróbia × Fermentação",x:"• O₂: necessário × dispensável.\n• Degradação da glicose: completa (CO₂ + H₂O) × parcial (etanol ou ácido lático).\n• Saldo: ~30 a 38 ATP × 2 ATP.\n• Local: citosol + mitocôndria × apenas citosol."},
+{a:"virus",b:"bacterias",t:"Vírus × Bactérias",x:"• Estrutura: acelular (capsídeo + ácido nucleico) × célula procarionte.\n• Metabolismo: nenhum próprio × próprio.\n• Reprodução: só dentro de hospedeiro × divisão binária.\n• Tratamento: vacinas e antivirais × antibióticos."},
+{a:"plantas",b:"animais",t:"Plantas × Animais",x:"• Nutrição: autótrofas × heterótrofos.\n• Parede celular: presente (celulose) × ausente.\n• Organelas típicas: cloroplastos e vacúolo grande × centríolos.\n• Reserva: amido × glicogênio."}
+];
+const KBX=KB.map(e=>({...e,ks:e.k.split(",").map(norm),rel:e.r.split(",")}));
+const KBID=Object.fromEntries(KBX.map(e=>[e.id,e]));
+let lastId=null;
+function lev(a,b){if(Math.abs(a.length-b.length)>1)return 9;let prev=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const cur=[i];for(let j=1;j<=b.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));prev=cur}return prev[b.length]}
+function scoreEntry(e,n,toks){
+ let s=0;const padded=" "+n+" ";
+ for(const k of e.ks){
+  if(padded.includes(" "+k+" "))s+=3+k.length*.1;
+  else if(!k.includes(" ")&&k.length>=5){
+   for(const t of toks){if(t.length>=4&&(t.startsWith(k)||(k.startsWith(t)&&t.length>=6)||lev(t,k)<=1)){s+=1.8;break}}
+  }
+ }
+ return s;
+}
+function chatBox(){return document.getElementById("chat")}
+function scrollChat(){const c=chatBox();c.scrollTop=c.scrollHeight}
+function addBubble(t,c){const d=document.createElement("div");d.className="bubble "+c;d.textContent=t;chatBox().appendChild(d);scrollChat();return d}
+function chipLabel(id){return id==="__quiz"?"🎯 Me faça uma pergunta":(KBID[id]?KBID[id].t:id)}
+function addChips(parent,ids){
+ const box=document.createElement("div");box.className="chips";
+ ids.forEach(id=>{const b=document.createElement("button");b.className="pill";b.type="button";b.textContent=chipLabel(id);b.onclick=()=>{addBubble(chipLabel(id),"you");id==="__quiz"?chatQuiz():answerEntry(KBID[id])};box.appendChild(b)});
+ parent.appendChild(box);
+}
+function addBot(title,text,ids){
+ const d=document.createElement("div");d.className="bubble bot";
+ if(title){const s=document.createElement("strong");s.textContent=title;d.appendChild(s)}
+ const p=document.createElement("span");p.textContent=text;d.appendChild(p);
+ if(ids&&ids.length)addChips(d,ids);
+ chatBox().appendChild(d);scrollChat();
+}
+function answerEntry(e){lastId=e.id;addBot(e.t,e.a,[...e.rel.slice(0,3),"__quiz"])}
+function chatQuiz(){
+ const q=bank[Math.floor(Math.random()*bank.length)];
+ const d=document.createElement("div");d.className="bubble bot";
+ const p=document.createElement("div");p.textContent="🎯 "+q.q;d.appendChild(p);
+ const box=document.createElement("div");box.className="chips";
+ const btns=q.o.map((o,j)=>{const b=document.createElement("button");b.className="pill";b.type="button";b.textContent=String.fromCharCode(65+j)+") "+o;box.appendChild(b);return b});
+ btns.forEach((b,j)=>{b.onclick=()=>{
+  btns.forEach(x=>x.disabled=true);
+  const ok=j===q.a;
+  b.classList.add(ok?"selected":"wrong-pill");btns[q.a].classList.add("selected");
+  state.questions++;if(ok)state.correct++;save();
+  const ti=topics.findIndex(t=>t[0]===q.t);
+  const rel=ti>=0?TOPIC_REL[ti].slice(0,2):[];
+  addBot("",ok?"Correto! 🎉 Mandou bem.":"Quase! A resposta certa é "+String.fromCharCode(65+q.a)+") "+q.o[q.a]+".",[...rel,"__quiz"]);
+ }});
+ d.appendChild(box);chatBox().appendChild(d);scrollChat();
+}
+function respond(text){
+ const n=norm(text);if(!n)return;
+ const toks=n.split(" ");
+ if(toks.length<=3&&/^(oi|ola|opa|e ai|bom dia|boa tarde|boa noite|hello|hey)\b/.test(n))return addBot("","Oi! 🌱 Sobre o que vamos conversar? Pergunte um conceito, peça uma comparação (ex.: mitose × meiose) ou treine com uma pergunta.",["mitose","fotossintese","dna","__quiz"]);
+ if(/obrigad|valeu|brigad/.test(n))return addBot("","De nada! 😊 Quer treinar um pouco?",["__quiz"]);
+ if(/\b(quiz|me teste|testar|testa meu|treinar|praticar|exercicio|questao|questoes|pergunta)\b/.test(n)&&!/o que|oque|qual|como|por que|porque/.test(n))return chatQuiz();
+ if(/ajuda|o que (voce )?(faz|sabe)|quem (e )?voce|como funciona/.test(n))return addBot("Posso ajudar com:","• Explicar conceitos de Biologia do 1º ano (células, metabolismo, genética, evolução, ecologia, diversidade).\n• Comparar temas: ‘diferença entre mitose e meiose’, ‘DNA × RNA’…\n• Fazer perguntas de treino para você.\nÉ só digitar sua dúvida!",["mitose","enzima","cadeia","__quiz"]);
+ for(let i=0;i<topics.length;i++){
+  if(n.includes(norm(topics[i][0]))&&toks.length<=4){lastId=null;return addBot(topics[i][0],summary[i],[...TOPIC_REL[i],"__quiz"].slice(0,5))}
+ }
+ const ranked=[];const sc={};
+ for(const e of KBX){const s=scoreEntry(e,n,toks);if(s>0){ranked.push([e,s]);sc[e.id]=s}}
+ ranked.sort((a,b)=>b[1]-a[1]);
+ if(ranked.length&&ranked[0][1]>=1.8){
+  for(const c of CMP){
+   if(ranked[0][0].id!=="celanimalveg"&&(sc[c.a]||0)>=1.8&&(sc[c.b]||0)>=1.8)return addBot(c.t,c.x,[c.a,c.b,"__quiz"]);
+  }
+  return answerEntry(ranked[0][0]);
+ }
+ if(/\b(isso|ele|ela|mais|continue|explica melhor|e depois|outro)\b/.test(n)&&lastId&&KBID[lastId]){
+  const e=KBID[lastId];return addBot("Relacionado a "+e.t,"Posso aprofundar por estes caminhos:",e.rel);
+ }
+ const pick=shuffle(KBX).slice(0,4).map(e=>e.id);
+ addBot("","Ainda não tenho esse assunto na minha base. Tente usar o nome do conceito (ex.: ‘osmose’, ‘ciclo de Krebs’, ‘seleção natural’) ou escolha uma sugestão:",[...pick,"__quiz"]);
+}
+function sendChat(){
+ const input=document.getElementById("chatInput"),v=input.value.trim();
+ if(!v)return;
+ addBubble(v,"you");input.value="";respond(v);input.focus();
+}
+function askTopic(t){addBubble("Explique "+t,"you");respond("Explique "+t)}
+function initChat(){
+ const inp=document.getElementById("chatInput");
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendChat()}});
+ const box=document.getElementById("chatTopics");
+ const mk=(label,fn)=>{const b=document.createElement("button");b.className="pill";b.type="button";b.textContent=label;b.onclick=fn;return b};
+ box.prepend(mk("⚖️ Mitose × Meiose",()=>{addBubble("Diferença entre mitose e meiose","you");respond("diferença entre mitose e meiose")}));
+ box.prepend(mk("🎯 Me faça uma pergunta",()=>{addBubble("Me faça uma pergunta","you");chatQuiz()}));
+}
+
+const LEVELNAME={escolar:"Nível escolar",prova:"Nível prova",vestibular:"Nível vestibular"};
+function fmtTime(s){return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")}
+function renderStats(){
+ const $=id=>document.getElementById(id);
+ if(!$("stQuestions"))return;
+ const dv=$("stDevice");if(dv)dv.textContent="💻 Só neste computador · ID "+state.device;
+ $("stQuestions").textContent=state.questions;
+ $("stQuizzes").textContent=state.quizzes;
+ $("stSims").textContent=state.sims;
+ $("stTime").textContent=fmtTime(state.seconds);
+ const counts={};state.levels.forEach(l=>{counts[l]=(counts[l]||0)+1});
+ const names=Object.keys(counts).map(l=>(LEVELNAME[l]||l)+": "+counts[l]+"×");
+ $("stLevels").textContent=names.length?names.join(" · "):"Você ainda não concluiu simulados.";
+ $("stAccuracy").textContent=state.questions?("Aproveitamento geral: "+Math.round(state.correct/state.questions*100)+"% ("+state.correct+" acertos em "+state.questions+" questões respondidas)"):"Aproveitamento geral: responda questões para ver seu desempenho.";
+ const h=state.history.slice(-8).reverse();
+ $("stHistory").innerHTML=h.length?h.map(x=>`<div class="keyline">${x.type==="sim"?"Simulado"+(x.level?" ("+(LEVELNAME[x.level]||x.level)+")":""):"Quiz"} — <b>${x.score}/${x.total}</b> <span class="muted small">· ${x.date}</span></div>`).join(""):'<p class="small muted">Nenhuma atividade concluída ainda.</p>';
+}
+let resetArmed=false,resetTimer=null;
+function resetStats(){
+ const b=document.getElementById("resetBtn");
+ if(!resetArmed){resetArmed=true;b.textContent="Clique de novo para confirmar";clearTimeout(resetTimer);resetTimer=setTimeout(()=>{resetArmed=false;b.textContent="Zerar dados"},3500);return}
+ clearTimeout(resetTimer);resetArmed=false;b.textContent="Zerar dados";
+ state={...DEFAULT_STATE,levels:[],history:[],device:state.device};save();
+}
+setInterval(()=>{
+ if(document.hidden)return;
+ state.seconds++;
+ if(state.seconds%5===0)store.set("bioludos_stats",JSON.stringify(state));
+ const st=document.getElementById("estatisticas");
+ if(st&&st.classList.contains("active"))document.getElementById("stTime").textContent=fmtTime(state.seconds);
+},1000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)store.set("bioludos_stats",JSON.stringify(state))});
+window.addEventListener("pagehide",()=>store.set("bioludos_stats",JSON.stringify(state)));
+
+const FEEDBACK_EMAIL=atob("bHVpemxpbWEyNHBAZ21haWwuY29t"); // e-mail que recebe os feedbacks (codificado só para não ficar em texto puro no código público)
+let fbRating=0;
+function fbQueue(){try{return JSON.parse(store.get("bioludos_fb_queue")||"[]")||[]}catch(e){return []}}
+function fbPost(it){
+ return fetch("https://formsubmit.co/ajax/"+FEEDBACK_EMAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+  body:JSON.stringify({_subject:"BIOLUDOS · novo feedback"+(it.rating?" ("+it.rating+" de 5)":""),_captcha:"false",_template:"table",_honey:"",Nota:it.rating?it.rating+" de 5":"sem nota",Email:it.email,Comentario:it.msg,Data:it.date,Computador:it.device})})
+ .then(r=>{if(!r.ok)throw new Error("http "+r.status);return r.json()})
+ .then(j=>{if(j&&(j.success===false||j.success==="false"))throw new Error("recusado");return true});
+}
+let fbFlushing=false;
+function fbFlush(){
+ const q=fbQueue();if(!q.length||fbFlushing||navigator.onLine===false)return;fbFlushing=true;
+ const rest=[];let chain=Promise.resolve();
+ q.forEach(it=>{chain=chain.then(()=>fbPost(it)).catch(()=>{rest.push(it)})});
+ chain.then(()=>{store.set("bioludos_fb_queue",JSON.stringify(rest));fbFlushing=false});
+}
+window.addEventListener("online",fbFlush);
+function submitFeedback(){
+ const $=id=>document.getElementById(id),out=$("feedbackMsg"),btn=$("fbSend");
+ const email=$("feedbackEmail").value.trim(),msg=$("feedbackText").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){out.textContent="Digite um e-mail válido.";return}
+ if(msg.length<3){out.textContent="Escreva seu comentário.";return}
+ let used=[];try{used=JSON.parse(store.get("bioludos_fb_used")||"[]")||[]}catch(e){}
+ if(used.includes(email.toLowerCase())){out.textContent="Este e-mail já enviou um feedback neste computador.";return}
+ const it={email,msg,rating:fbRating,date:new Date().toLocaleString("pt-BR"),device:state.device};
+ btn.disabled=true;out.textContent="Enviando…";
+ const finish=ok=>{
+  used.push(email.toLowerCase());store.set("bioludos_fb_used",JSON.stringify(used));
+  if(!ok){const q=fbQueue();q.push(it);store.set("bioludos_fb_queue",JSON.stringify(q))}
+  $("feedbackText").value="";btn.disabled=false;
+  out.textContent=ok?"✅ Enviado! Obrigado 💚":"📬 Guardei seu feedback e tento enviar de novo assim que possível.";
+ };
+ fbPost(it).then(()=>finish(true)).catch(()=>finish(false));
+}
+setTimeout(fbFlush,2500);
+function fillTopics(){
+ document.getElementById("topics").innerHTML=topics.map((x,i)=>`<button class="tile" data-act="topic" data-i="${i}"><span>${x[2]}</span><b>${x[0]}</b></button>`).join("");
+ document.getElementById("visualTopics").innerHTML=topics.map((x,i)=>`<article class="card topic" id="topic${i}" data-act="toggle" data-i="${i}" style="cursor:pointer"><div class="card-icon">${x[2]}</div><h3>${x[0]}</h3><p id="summary${i}" class="small" hidden>${summary[i]}</p><span class="tag" id="tg${i}">toque para abrir ▾</span></article>`).join("");
+ const opts=topics.map(x=>`<option>${x[0]}</option>`).join("");
+ document.getElementById("simTopic").innerHTML='<option value="todos">Todos os conteúdos</option>'+opts;
+ document.getElementById("quizTopic").innerHTML=opts;
+ document.getElementById("chatTopics").innerHTML=topics.map(x=>`<button class="pill" onclick="askTopic('${x[0]}')">${x[0]}</button>`).join("");
+}
+function labInit(){
+const E=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const ACT={},INP={};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&ACT[b.dataset.act])ACT[b.dataset.act](b,e)});
+document.addEventListener("input",e=>{const t=e.target.closest("[data-in]");if(t&&INP[t.dataset.in])INP[t.dataset.in](t)});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="kwInput"){e.preventDefault();ACT.kwcheck()}});
+const count=ok=>{state.questions++;if(ok)state.correct++;save()};
+const shakeEl=el=>{el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")};
+const popEl=el=>{el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop")};
+const active=id=>E(id).classList.contains("active");
+
+/* ===== Início ===== */
+const EMO=["🌿","🧬","🦋","🔬","🍄","🦠","🐙","🌎"];let emoI=0;
+ACT.hero=()=>{emoI=(emoI+1)%EMO.length;const h=E("heroArt");h.textContent=EMO[emoI];popEl(h)};
+const FACTS=["🧬 O DNA de uma única célula humana, esticado, teria cerca de 2 metros.","🌊 Grande parte do oxigênio do planeta vem de algas e cianobactérias.","🦠 Seu corpo tem, mais ou menos, tantas bactérias quanto células humanas.","🫀 As células do coração têm muitas mitocôndrias: gastam muita energia.","🐙 O polvo tem três corações.","🍄 Os fungos são mais parecidos com os animais do que com as plantas.","🧫 Em condições ideais, algumas bactérias se dividem a cada 20 minutos.","🧪 Mendel fez seus experimentos com ervilhas em um mosteiro.","🦴 O fêmur é o osso mais longo do corpo humano."];
+let factI=-1;
+ACT.fact=()=>{let n;do{n=rnd(FACTS.length)}while(n===factI);factI=n;const f=E("factBox");f.textContent=FACTS[n];popEl(f)};
+ACT.go=b=>go(b.dataset.to);
+ACT.topic=b=>{const i=Number(b.dataset.i);go("visual");setTimeout(()=>{const s=E("summary"+i);s.hidden=false;E("tg"+i).textContent="fechar ▴";E("topic"+i).scrollIntoView({behavior:"smooth",block:"center"})},60)};
+ACT.toggle=b=>{const i=Number(b.dataset.i);showTopic(i);E("tg"+i).textContent=E("summary"+i).hidden?"toque para abrir ▾":"fechar ▴"};
+ACT.seg=b=>{const g=b.parentNode;E(g.dataset.for).value=b.dataset.v;g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};
+ACT.star=b=>{fbRating=Number(b.dataset.v);b.parentNode.querySelectorAll("button").forEach((x,i)=>{x.style.opacity=i<fbRating?1:.35})};
+document.querySelectorAll("#stars button").forEach(x=>x.style.opacity=.35);
+
+/* ===== Lab 1: célula ===== */
+const ORG={mem:["Membrana plasmática","controla o que entra e sai"],nucleo:["Núcleo","guarda o DNA"],mito:["Mitocôndria","faz ATP (respiração)"],ret:["Retículo","fabrica e transporta"],golgi:["Golgi","empacota e envia"],lis:["Lisossomo","digere substâncias"],ribo:["Ribossomos","fazem proteínas"],parede:["Parede celular","sustenta a célula"],cloro:["Cloroplasto","faz fotossíntese"],vac:["Vacúolo","guarda água"]};
+const mitoSvg=(x,y,r)=>`<g class="org" data-act="org" data-k="mito" transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="21" ry="11" fill="#d9843b" stroke="#ffd29b" stroke-width="2"/><path d="M-14 0q4-6 7 0t7 0t7 0t7 0" stroke="#ffd29b" fill="none" stroke-width="2"/></g>`;
+const dots=l=>l.map(p=>`<circle class="org" data-act="org" data-k="ribo" cx="${p[0]}" cy="${p[1]}" r="4" fill="#f4f0c0"/>`).join("");
+function cellSVG(kind){
+ if(kind==="animal")return `<svg viewBox="0 0 260 220" role="img" aria-label="Célula animal"><ellipse cx="130" cy="110" rx="115" ry="92" fill="#1b3d2d"/>
+ <g class="org" data-act="org" data-k="nucleo"><circle cx="130" cy="105" r="31" fill="#3c6e9a" stroke="#9ed58b" stroke-width="3"/><circle cx="125" cy="100" r="9" fill="#1e4466"/></g>
+ ${mitoSvg(62,85,-25)}${mitoSvg(192,152,20)}
+ <path class="org" data-act="org" data-k="ret" d="M158 76q8-10 16 0t16 0t16 0" stroke="#d6c34a" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <g class="org" data-act="org" data-k="golgi" stroke="#e58bb5" stroke-width="6" fill="none" stroke-linecap="round"><rect x="56" y="140" width="52" height="34" fill="transparent" stroke="none"/><path d="M60 148q22-10 44 0"/><path d="M62 158q20-8 40 0"/><path d="M64 168q18-6 36 0"/></g>
+ <circle class="org" data-act="org" data-k="lis" cx="205" cy="112" r="11" fill="#e06a6a" stroke="#ffb3b3" stroke-width="2"/>
+ ${dots([[96,66],[112,154],[160,160],[76,118],[222,92],[150,52],[100,128]])}
+ <ellipse class="org" data-act="org" data-k="mem" cx="130" cy="110" rx="115" ry="92" fill="none" stroke="#65b987" stroke-width="7" pointer-events="stroke"/></svg>`;
+ const chl=(x,y)=>`<g class="org" data-act="org" data-k="cloro" transform="translate(${x} ${y})"><ellipse rx="19" ry="11" fill="#4cae4c" stroke="#b7e47b" stroke-width="2"/><path d="M-11 -3h22M-11 3h22" stroke="#b7e47b" stroke-width="2"/></g>`;
+ return `<svg viewBox="0 0 260 220" role="img" aria-label="Célula vegetal"><rect x="24" y="24" width="212" height="172" rx="16" fill="#1b3d2d"/>
+ <g class="org" data-act="org" data-k="vac"><ellipse cx="130" cy="112" rx="62" ry="46" fill="#2e6a8a" opacity=".9"/></g>
+ <g class="org" data-act="org" data-k="nucleo"><circle cx="62" cy="64" r="22" fill="#3c6e9a" stroke="#9ed58b" stroke-width="3"/><circle cx="58" cy="60" r="6" fill="#1e4466"/></g>
+ ${chl(52,150)}${chl(208,150)}${chl(130,180)}${chl(205,60)}${mitoSvg(52,108,-20)}
+ ${dots([[100,50],[160,50],[200,100],[76,176],[185,178]])}
+ <rect class="org" data-act="org" data-k="mem" x="26" y="26" width="208" height="168" rx="14" fill="none" stroke="#65b987" stroke-width="4" pointer-events="stroke"/>
+ <rect class="org" data-act="org" data-k="parede" x="15" y="15" width="230" height="190" rx="22" fill="none" stroke="#a9d66f" stroke-width="9" pointer-events="stroke"/></svg>`;
+}
+const labCell={kind:"animal",target:null,hit:0,tries:0};
+function cellRender(){E("cellBox").innerHTML=cellSVG(labCell.kind);{const ks=[...new Set([...E("cellBox").querySelectorAll(".org")].map(x=>x.dataset.k))];E("cellChips").innerHTML=ks.map(k=>`<button class="chip" data-act="org" data-k="${k}">${ORG[k][0]}</button>`).join("");E("cellChips").hidden=false;E("cellChL").hidden=false}E("cellInfo").textContent="👆 Toque numa estrutura";labCell.target=null;E("cellChalBtn").classList.remove("on");E("cellChalBtn").textContent="🎯 Desafio"}
+function cellNext(){const ks=[...new Set([...E("cellBox").querySelectorAll(".org")].map(x=>x.dataset.k))];let t;do{t=ks[rnd(ks.length)]}while(t===labCell.target&&ks.length>1);labCell.target=t;E("cellInfo").textContent="🎯 Onde está: "+ORG[t][0]+"?  ("+labCell.hit+"/"+labCell.tries+")"}
+ACT.cellkind=b=>{labCell.kind=b.dataset.v;b.parentNode.querySelectorAll("button[data-act=cellkind]").forEach(x=>x.classList.toggle("on",x===b));cellRender()};
+ACT.cellchal=b=>{if(labCell.target){cellRender();return}labCell.hit=0;labCell.tries=0;b.classList.add("on");b.textContent="⏹ Parar";E("cellChips").hidden=true;E("cellChL").hidden=true;cellNext()};
+ACT.org=b=>{const k=b.dataset.k;E("cellBox").querySelectorAll(".org").forEach(x=>x.classList.toggle("sel",x.dataset.k===k));
+ if(labCell.target){labCell.tries++;const ok=k===labCell.target;if(ok)labCell.hit++;count(ok);
+  E("cellInfo").textContent=ok?"✅ Isso! "+ORG[k][0]:"❌ Esse é: "+ORG[k][0]+". Procure: "+ORG[labCell.target][0];
+  if(ok)setTimeout(()=>{if(labCell.target)cellNext()},900);return}
+ E("cellInfo").textContent=ORG[k][0]+" — "+ORG[k][1]};
+
+/* ===== Lab 2: mitose ===== */
+const MIT_TXT=["Interfase: o DNA se duplica","Prófase: cromossomos se condensam","Metáfase: alinham no centro","Anáfase: as cromátides se separam","Telófase: formam-se 2 células"];
+const cX=(x,y)=>`<path d="M${x-7} ${y-13}L${x+7} ${y+13}M${x+7} ${y-13}L${x-7} ${y+13}"/>`;
+const cL=(x,y)=>`<path d="M${x+9} ${y-9}L${x-4} ${y}L${x+9} ${y+9}"/>`;
+const cR=(x,y)=>`<path d="M${x-9} ${y-9}L${x+4} ${y}L${x-9} ${y+9}"/>`;
+const CH=`stroke="#bce78a" stroke-width="5" stroke-linecap="round" fill="none"`;
+const YS=[58,86,114,142];
+const MIT_SVG=[
+ `<circle cx="100" cy="100" r="84" fill="#183b2b" stroke="#65b987" stroke-width="5"/><circle cx="100" cy="100" r="38" fill="#244c36" stroke="#8bcf91" stroke-width="3"/><g fill="#bce78a">${[[88,92],[104,86],[96,108],[112,104],[84,112],[108,120],[92,98]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"/>`).join("")}</g>`,
+ `<circle cx="100" cy="100" r="84" fill="#183b2b" stroke="#65b987" stroke-width="5"/><circle cx="100" cy="100" r="44" fill="none" stroke="#8bcf91" stroke-dasharray="5 5" stroke-width="3"/><g ${CH}>${cX(84,86)}${cX(114,92)}${cX(90,116)}${cX(118,118)}</g>`,
+ `<circle cx="100" cy="100" r="84" fill="#183b2b" stroke="#65b987" stroke-width="5"/><g stroke="#7dc99a" stroke-width="1.5" opacity=".7">${YS.map(y=>`<path d="M22 100L100 ${y}M178 100L100 ${y}"/>`).join("")}</g><g ${CH}>${YS.map(y=>cX(100,y)).join("")}</g>`,
+ `<ellipse cx="100" cy="100" rx="92" ry="74" fill="#183b2b" stroke="#65b987" stroke-width="5"/><g stroke="#7dc99a" stroke-width="1.5" opacity=".7">${YS.map(y=>`<path d="M20 100L56 ${y}M180 100L144 ${y}"/>`).join("")}</g><g ${CH}>${YS.map(y=>cL(54,y)+cR(146,y)).join("")}</g>`,
+ `<path d="M100 22C60 18 12 40 12 100s48 82 88 78C140 182 188 160 188 100S140 18 100 22Z" fill="#183b2b" stroke="#65b987" stroke-width="5"/><path d="M100 24v152" stroke="#7dc99a" stroke-width="3" stroke-dasharray="4 6"/><circle cx="56" cy="100" r="26" fill="#244c36" stroke="#8bcf91" stroke-width="3"/><circle cx="144" cy="100" r="26" fill="#244c36" stroke="#8bcf91" stroke-width="3"/><g fill="#bce78a">${[[50,94],[62,104],[54,108],[138,94],[150,104],[146,108]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"/>`).join("")}</g>`
+];
+window.BIO_MIT=MIT_SVG;const mit={i:0,timer:null};
+function mitShow(i){mit.i=(i+5)%5;E("mitBox").innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="${MIT_TXT[mit.i]}">${MIT_SVG[mit.i]}</svg>`;E("mitTxt").textContent=MIT_TXT[mit.i];{const I=[["2n = 4","DNA duplicado em X"],["2n = 4","cromossomos se condensam"],["2n = 4","alinhados no equador"],["2n = 4 → 2 × 2n","cromátides se separam"],["2 × 2n = 4","2 núcleos formados"]][mit.i];E("mitPl").textContent=I[0];E("mitCh").textContent=I[1];E("mitBar").style.width=((mit.i+1)/5*100)+"%"}E("mitSeg").querySelectorAll("button").forEach((x,k)=>x.classList.toggle("on",k===mit.i))}
+function mitStop(){clearInterval(mit.timer);mit.timer=null;E("mitPlay").textContent="▶ Play"}
+ACT.mit=b=>{mitStop();mitShow(Number(b.dataset.i))};
+ACT.mitprev=()=>{mitStop();mitShow(mit.i-1)};
+ACT.mitnext=()=>{mitStop();mitShow(mit.i+1)};
+ACT.mitplay=()=>{if(mit.timer){mitStop();return}E("mitPlay").textContent="⏸ Pausar";mit.timer=setInterval(()=>{if(!active("laboratorio")){mitStop();return}mitShow(mit.i+1)},1700)};
+
+/* ===== Lab 3: osmose ===== */
+function osmoRender(){
+ const s=Number(document.querySelector("[data-in=osmo]").value);
+ const r=30+(50-s)*0.34;const pop=s<6;
+ const p=s<=50?78-s*0.16:70-(s-50)*0.72;
+ const animal=pop?`<g stroke="#ff9a87" stroke-width="4" fill="none"><path d="M75 30l8 22 22-6-12 20 20 12-24 4 2 24-16-18-18 18 2-24-24-4 20-12-12-20 22 6z"/></g><text x="75" y="84" text-anchor="middle" font-size="20">💥</text>`:`<circle cx="75" cy="80" r="${r.toFixed(1)}" fill="#3b7a58" stroke="#8bcf91" stroke-width="4"/><circle cx="75" cy="80" r="${(r*0.32).toFixed(1)}" fill="#3c6e9a"/>`;
+ const g=(84-p)/2;
+ E("osmoBox").innerHTML=`<svg viewBox="0 0 300 150"><text x="75" y="18" text-anchor="middle" font-size="11" fill="#9aafa2">animal</text><text x="225" y="18" text-anchor="middle" font-size="11" fill="#9aafa2">vegetal</text>${animal}<rect x="183" y="38" width="84" height="84" rx="6" fill="none" stroke="#a9d66f" stroke-width="6"/><rect x="${(183+3+g).toFixed(1)}" y="${(38+3+g).toFixed(1)}" width="${p.toFixed(1)}" height="${p.toFixed(1)}" rx="${s>50?14:4}" fill="#3b7a58" stroke="#8bcf91" stroke-width="3"/></svg>`;
+ let m=s<40?"Hipotônico: a água ENTRA 💧":s>60?"Hipertônico: a água SAI 💧":"Isotônico: equilíbrio ⚖️";
+ let a=pop?"animal estoura":s>60?"animal murcha":"animal ok",v=s<40?"vegetal túrgida":s>60?"vegetal em plasmólise":"vegetal normal";
+ E("osmoTxt").textContent=m+" · "+a+" · "+v;
+}
+INP.osmo=osmoRender;
+
+/* ===== Lab 4: fotossíntese ===== */
+function fotoRender(){
+ const L=Number(E("fotoL").value),C=Number(E("fotoC").value),r=Math.min(L,C);
+ E("fotoBar").style.width=r+"%";E("fotoLeaf").style.fontSize=(46+r*0.5)+"px";
+ E("fotoBub").textContent="🫧".repeat(Math.round(r/12))||"—";
+ const lim=L===C?"luz e CO₂ juntos":L<C?"☀️ luz":"💨 CO₂";
+ E("fotoTxt").textContent=r===0?"Sem fotossíntese 😴":"O₂ liberado: "+r+"% · limita: "+lim;
+}
+INP.foto=fotoRender;
+
+/* ===== Lab 5: enzima ===== */
+function enzRender(){
+ const T=Number(E("enzT").value),P=Number(E("enzP").value);
+ const den=T>60;
+ const act=den?0:Math.exp(-Math.pow((T-37)/13,2))*Math.exp(-Math.pow((P-7)/2.2,2));
+ E("enzTv").textContent=T+"°";E("enzPv").textContent="pH "+P;
+ E("enzBar").style.width=Math.round(act*100)+"%";
+ const col=den?"#c0504a":"#3b7a58";
+ const body=den?"M30 100V58Q30 26 70 26H170Q210 26 210 58V100Z":"M30 100V58Q30 26 70 26H108V52Q125 66 142 52V26H170Q210 26 210 58V100Z";
+ const dy=den?-34:(1-act)*-38;
+ E("enzBox").innerHTML=`<svg viewBox="0 0 240 120"><path d="${body}" fill="${col}" stroke="${den?"#ff9a87":"#8bcf91"}" stroke-width="4"/><path style="transition:transform .3s" transform="translate(${den?30:0} ${dy})" d="M112 28l26 0l-13 22z" fill="#e9bd68" stroke="#ffe3a3" stroke-width="2"/></svg>`;
+ E("enzTxt").textContent=den?"💀 Desnaturada (não volta mais)":act<0.08?"😴 Quase parada":act<0.4?"🐢 Lenta":act<0.75?"🙂 Boa":"🚀 Ótima!";
+}
+INP.enz=enzRender;
+
+/* ===== Lab 6: Punnett ===== */
+function pnRender(){
+ const a=E("pnA").value,b=E("pnB").value;
+ const cell=(x,y)=>[x,y].sort().join("");
+ const g=[[a[0],b[0]],[a[0],b[1]],[a[1],b[0]],[a[1],b[1]]].map(p=>cell(p[0],p[1]));
+ const dom=g.filter(x=>x.includes("Y")).length;
+ const ic=x=>x.includes("Y")?"🟡":"🟢";
+ E("pnBox").innerHTML=`<table class="punnett"><tr><th></th><th>${b[0]}</th><th>${b[1]}</th></tr><tr><th>${a[0]}</th><td>${ic(g[0])}<br><small>${g[0]}</small></td><td>${ic(g[1])}<br><small>${g[1]}</small></td></tr><tr><th>${a[1]}</th><td>${ic(g[2])}<br><small>${g[2]}</small></td><td>${ic(g[3])}<br><small>${g[3]}</small></td></tr></table>`;
+ E("pnTxt").textContent=`🟡 ${dom*25}% amarela · 🟢 ${(4-dom)*25}% verde`;
+}
+INP.pn=pnRender;
+
+/* ===== Lab 7: DNA → RNA ===== */
+const CODON={AUG:"Met",UUU:"Phe",GGC:"Gly",CCU:"Pro",GAA:"Glu",AAA:"Lys",UGG:"Trp",GCU:"Ala",CAU:"His",UAC:"Tyr"};
+const T2R={T:"A",A:"U",G:"C",C:"G"},R2T={A:"T",U:"A",C:"G",G:"C"};
+const dna={tpl:[],rna:"",pos:0,err:0};
+function dnaNew(){
+ const ks=Object.keys(CODON);let a=ks[rnd(ks.length)],b;do{b=ks[rnd(ks.length)]}while(b===a);
+ dna.rna=a+b;dna.tpl=dna.rna.split("").map(x=>R2T[x]);dna.pos=0;dna.err=0;dnaRender();
+ E("dnaTxt").textContent="Monte o RNAm: clique A, U, C ou G";
+}
+function dnaRender(){
+ const done=dna.pos>=6;
+ E("dnaBox").innerHTML=`<div class="small">DNA molde</div><div class="og-ans" style="justify-content:center">${dna.tpl.map(x=>`<span class="chip off" style="background:#1b3d2d">${x}</span>`).join("")}</div><div class="small">RNA mensageiro</div><div class="og-ans" style="justify-content:center">${dna.rna.split("").map((x,i)=>`<span class="chip ${i<dna.pos?"ok":i===dna.pos?"sel":"off"}">${i<dna.pos?x:"?"}</span>`).join("")}</div>${done?`<div class="small">Proteína</div><div class="og-ans" style="justify-content:center"><b>${CODON[dna.rna.slice(0,3)]} – ${CODON[dna.rna.slice(3)]}</b></div>`:""}`;
+ E("dnaBtns").querySelectorAll("[data-act=dna]").forEach(x=>x.disabled=done);
+}
+ACT.dna=b=>{if(dna.pos>=6)return;const need=T2R[dna.tpl[dna.pos]];
+ if(b.dataset.b===need){dna.pos++;dnaRender();if(dna.pos>=6){E("dnaTxt").textContent=(dna.err?"Concluído com "+dna.err+" erro(s)":"🎉 Perfeito!")+" · "+dna.rna.slice(0,3)+"→"+CODON[dna.rna.slice(0,3)]+", "+dna.rna.slice(3)+"→"+CODON[dna.rna.slice(3)];count(dna.err===0)}else E("dnaTxt").textContent="✅ Certo!"}
+ else{dna.err++;shakeEl(E("dnaBox"));E("dnaTxt").textContent="❌ "+dna.tpl[dna.pos]+" pareia com "+need+" no RNA"}};
+ACT.dnanew=dnaNew;
+
+/* ===== jogo de ordenar (lab + exercícios) ===== */
+const OG={};
+function ogInit(id,sets){OG[id]={sets,cur:0,pos:0,err:0,pool:[]};
+ E(id).innerHTML=`<div class="seg">${sets.map((s,i)=>`<button class="${i?"":"on"}" data-act="ogset" data-og="${id}" data-i="${i}">${s.name}</button>`).join("")}</div><div class="og-ans" id="${id}-ans"></div><div class="og-pool" id="${id}-pool"></div><p class="lab-info" id="${id}-msg"></p><button class="btn outline" data-act="ogreset" data-og="${id}">🔄 Embaralhar</button>`;
+ ogStart(id)}
+function ogStart(id){const o=OG[id],s=o.sets[o.cur];o.pos=0;o.err=0;o.pool=shuffle(s.items.map((_,i)=>i));ogDraw(id);E(id+"-msg").textContent="Toque na ordem certa"}
+function ogDraw(id){const o=OG[id],s=o.sets[o.cur];
+ E(id+"-ans").innerHTML=o.pos?s.items.slice(0,o.pos).map(x=>`<span class="chip ok">${x}</span>`).join('<span class="og-ar">→</span>'):'<span class="small muted">Comece por aqui…</span>';
+ E(id+"-pool").innerHTML=o.pool.filter(i=>i>=o.pos).map(i=>`<button class="chip" data-act="ogpick" data-og="${id}" data-i="${i}">${s.items[i]}</button>`).join("")}
+ACT.ogset=b=>{const id=b.dataset.og;OG[id].cur=Number(b.dataset.i);b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));ogStart(id)};
+ACT.ogreset=b=>ogStart(b.dataset.og);
+ACT.ogpick=b=>{const id=b.dataset.og,o=OG[id],s=o.sets[o.cur],i=Number(b.dataset.i);
+ if(i===o.pos){o.pos++;ogDraw(id);if(o.pos>=s.items.length)E(id+"-msg").textContent=o.err?"Concluído com "+o.err+" erro(s) 👏":"🎉 Perfeito, sem erros!";else E(id+"-msg").textContent="✅"}
+ else{o.err++;shakeEl(b);E(id+"-msg").textContent="❌ Não é essa agora"}};
+const CHAINS=[{name:"🌾 Campo",items:["🌾 Capim","🦗 Gafanhoto","🐸 Sapo","🐍 Cobra","🦅 Gavião"]},{name:"🌊 Mar",items:["🦠 Fitoplâncton","🦐 Zooplâncton","🐟 Sardinha","🐬 Golfinho","🦈 Tubarão"]},{name:"🌳 Floresta",items:["🌳 Folha","🐛 Lagarta","🐦 Passarinho","🦊 Raposa"]}];
+const PROCS=[{name:"Mitose",items:["Interfase","Prófase","Metáfase","Anáfase","Telófase"]},{name:"Respiração",items:["Glicólise","Acetil-CoA","Ciclo de Krebs","Cadeia transportadora"]},{name:"Proteínas",items:["DNA é transcrito","RNAm vai ao ribossomo","RNAt traz aminoácidos","Proteína pronta"]},{name:"Níveis",items:["Átomo","Molécula","Célula","Tecido","Órgão","Sistema","Organismo"]}];
+
+/* energia */
+function enerRender(){
+ const e=Number(E("enerS").value),names=["Produtor","1º consumidor","2º consumidor","3º consumidor"];
+ const fmt=v=>v>=100?Math.round(v).toLocaleString("pt-BR"):v.toLocaleString("pt-BR",{maximumFractionDigits:1});
+ E("enerBox").innerHTML=names.map((n,i)=>{const v=e*Math.pow(.1,i);return `<div class="ener-row"><b>${n}</b><div class="meter"><i style="width:${Math.max(3,Math.pow(.1,i)*100)}%"></i></div><em>${fmt(v)} kJ</em></div>`}).join("");
+}
+INP.ener=enerRender;
+
+/* ===== Decks de perguntas ===== */
+const D={};
+function deckInit(id,items,cfg){D[id]={items,cfg:cfg||{},list:[],i:0,score:0,lock:false};deckStart(id)}
+function deckStart(id){const d=D[id],n=Math.min(d.cfg.n||10,d.items.length);
+ d.list=shuffle(d.items).slice(0,n).map(it=>{if(!d.cfg.shuffle)return it;const idx=shuffle(it.o.map((_,k)=>k));return {...it,o:idx.map(k=>it.o[k]),a:idx.indexOf(it.a)}});
+ d.i=0;d.score=0;d.lock=false;deckDraw(id)}
+function deckDraw(id){const d=D[id],box=E("deck-"+id),n=d.list.length;
+ if(d.i>=n){box.innerHTML=`<div style="text-align:center;padding:10px 0"><div style="font-size:2.6rem">${d.score===n?"🏆":d.score>=n*0.6?"👏":"💪"}</div><h3 style="margin:6px 0">${d.score} de ${n}</h3><div class="meter"><i style="width:${d.score/n*100}%"></i></div><div style="margin-top:14px"><button class="btn" data-act="dkrestart" data-d="${id}">🔄 Jogar de novo</button></div></div>`;return}
+ const q=d.list[d.i];
+ box.innerHTML=`<div class="deck-top small"><span>${d.i+1}/${n}</span><span>✅ ${d.score}</span></div><div class="meter"><i style="width:${d.i/n*100}%"></i></div><h4 class="deck-q">${q.q}</h4><div class="deck-opts">${q.o.map((o,j)=>`<button class="btn outline" data-act="dk" data-d="${id}" data-j="${j}">${o}</button>`).join("")}</div><div class="deck-fb" id="fb-${id}"></div>`;
+ d.lock=false}
+ACT.dkrestart=b=>deckStart(b.dataset.d);
+ACT.dk=b=>{const id=b.dataset.d,d=D[id];if(d.lock)return;d.lock=true;
+ const q=d.list[d.i],j=Number(b.dataset.j),ok=j===q.a;
+ const btns=E("deck-"+id).querySelectorAll(".deck-opts .btn");btns[q.a].classList.add("okb");if(!ok){b.classList.add("nob");shakeEl(b)}
+ if(ok)d.score++;count(ok);
+ const last=d.i+1>=d.list.length;
+ E("fb-"+id).innerHTML=(ok?"✅ Correto! ":"❌ Resposta: "+q.o[q.a]+". ")+(q.ex?`<span class="small muted">${q.ex}</span> `:"")+`<div style="margin-top:8px"><button class="btn" data-act="dknext" data-d="${id}">${last?"Ver resultado":"Próxima →"}</button></div>`};
+ACT.dknext=b=>{const d=D[b.dataset.d];d.i++;deckDraw(b.dataset.d)};
+
+const VF=[
+ {q:"A mitose forma 2 células geneticamente idênticas.",o:["Verdadeiro","Falso"],a:0},
+ {q:"Os vírus são formados por células.",o:["Verdadeiro","Falso"],a:1,ex:"Vírus são acelulares."},
+ {q:"A fotossíntese libera O₂.",o:["Verdadeiro","Falso"],a:0},
+ {q:"Enzimas são consumidas nas reações que catalisam.",o:["Verdadeiro","Falso"],a:1,ex:"Elas podem ser reutilizadas."},
+ {q:"A meiose reduz à metade o número de cromossomos.",o:["Verdadeiro","Falso"],a:0},
+ {q:"O DNA possui a base uracila.",o:["Verdadeiro","Falso"],a:1,ex:"Uracila é do RNA; o DNA tem timina."},
+ {q:"A energia circula nos ecossistemas, e a matéria flui em sentido único.",o:["Verdadeiro","Falso"],a:1,ex:"É o contrário: matéria circula, energia flui em um só sentido."},
+ {q:"As bactérias são organismos procariontes.",o:["Verdadeiro","Falso"],a:0},
+ {q:"A osmose é um transporte ativo, com gasto de ATP.",o:["Verdadeiro","Falso"],a:1,ex:"É transporte passivo."},
+ {q:"As mitocôndrias participam da respiração celular.",o:["Verdadeiro","Falso"],a:0},
+ {q:"A parede celular das plantas é feita de celulose.",o:["Verdadeiro","Falso"],a:0},
+ {q:"Todos os fungos são unicelulares.",o:["Verdadeiro","Falso"],a:1,ex:"Cogumelos e mofos são multicelulares."},
+ {q:"A evolução ocorre em populações, ao longo das gerações.",o:["Verdadeiro","Falso"],a:0},
+ {q:"Antibióticos são eficazes contra vírus.",o:["Verdadeiro","Falso"],a:1,ex:"Eles atuam em bactérias."}
+];
+const T3=["Procarionte","Eucarionte","Acelular"];
+const PROC=[["Bactéria",0],["Cogumelo",1],["Ameba",1],["Vírus da gripe",2],["Planta",1],["Cianobactéria",0],["Arqueia",0],["Levedura",1],["Bacteriófago",2],["Alga verde",1],["Célula da sua pele",1],["HIV",2],["E. coli",0]].map(x=>({q:x[0]+"?",o:T3,a:x[1]}));
+const MM=[["Forma gametas",1],["Origina 2 células",0],["Origina 4 células",1],["Crescimento e reparo de tecidos",0],["Ocorre crossing-over",1],["Células-filhas com o mesmo nº de cromossomos",0],["Reduz o nº de cromossomos à metade",1],["Separa cromossomos homólogos",1],["Reprodução assexuada de unicelulares",0],["Aumenta a variabilidade genética",1]].map(x=>({q:x[0],o:["Mitose","Meiose"],a:x[1]}));
+const F3=["Fotossíntese","Respiração","Ambas"];
+const FR=[["Ocorre nos cloroplastos",0],["Ocorre nas mitocôndrias (aeróbia)",1],["Consome CO₂",0],["Libera CO₂",1],["Produz glicose",0],["Degrada glicose para formar ATP",1],["Libera O₂",0],["Consome O₂ (aeróbia)",1],["Tem cadeia transportadora de elétrons",2],["Forma ATP em alguma etapa",2],["Acontece nas células de uma folha",2]].map(x=>({q:x[0],o:F3,a:x[1]}));
+const CMPL=[["A organela da respiração celular é a ___.","mitocôndria","ribossomo","lisossomo","vacúolo"],["A água atravessa a membrana por ___.","osmose","fagocitose","transpiração","fermentação"],["As proteínas são produzidas nos ___.","ribossomos","lisossomos","centríolos","peroxissomos"],["A molécula que guarda a informação genética é o ___.","DNA","ATP","glicogênio","colesterol"],["Na tradução, cada ___ do RNAm codifica um aminoácido.","códon","gene","cromátide","alelo"],["Os produtores são seres ___.","autótrofos","heterótrofos","decompositores","parasitas"],["O ___ é a “moeda energética” da célula.","ATP","DNA","RNAt","amido"],["A parede das bactérias tem ___.","peptidoglicano","celulose","quitina","lignina"],["A divisão que forma gametas é a ___.","meiose","mitose","fermentação","osmose"],["A parede dos fungos tem ___.","quitina","celulose","peptidoglicano","colágeno"],["Quando ambos se beneficiam e dependem um do outro, há ___.","mutualismo","parasitismo","comensalismo","predação"],["Os ___ decompõem a matéria orgânica morta.","decompositores","produtores","herbívoros","predadores"]].map(x=>({q:x[0],o:x.slice(1),a:0}));
+const QUEM=[["Faço a respiração celular e produzo ATP.","Mitocôndria","Ribossomo","Lisossomo","Complexo golgiense"],["Guardo o DNA e comando a célula.","Núcleo","Vacúolo","Centríolo","Lisossomo"],["Digiro substâncias dentro da célula.","Lisossomo","Mitocôndria","Núcleo","Cloroplasto"],["Faço a fotossíntese nas plantas.","Cloroplasto","Mitocôndria","Vacúolo","Núcleo"],["Fabrico proteínas.","Ribossomo","Lisossomo","Complexo golgiense","Centríolo"],["Empacoto e envio substâncias da célula.","Complexo golgiense","Ribossomo","Núcleo","Mitocôndria"],["Controlo o que entra e sai da célula.","Membrana plasmática","Ribossomo","Lisossomo","Cloroplasto"],["Dou sustentação extra à célula vegetal, por fora da membrana.","Parede celular","Membrana plasmática","Nucléolo","Lisossomo"],["Armazeno água; sou enorme nas células vegetais.","Vacúolo","Centríolo","Ribossomo","Lisossomo"],["Ajudo a formar cílios, flagelos e o fuso na célula animal.","Centríolo","Vacúolo","Núcleo","Lisossomo"]].map(x=>({q:x[0],o:x.slice(1),a:0}));
+
+/* ===== Ligue ===== */
+const PAIRS=[["Núcleo","Guarda o DNA"],["Ribossomo","Fabrica proteínas"],["Mitocôndria","Produz ATP"],["Lisossomo","Digere substâncias"],["Cloroplasto","Faz fotossíntese"],["Golgi","Empacota e envia"]];
+const mt={sel:null,done:0,err:0,right:[]};
+function matchStart(){mt.sel=null;mt.done=0;mt.err=0;mt.right=shuffle(PAIRS.map((_,i)=>i));
+ E("matchGame").innerHTML=`<div class="two"><div class="col">${PAIRS.map((p,i)=>`<button class="chip" data-act="mt" data-s="l" data-k="${i}">${p[0]}</button>`).join("")}</div><div class="col">${mt.right.map(i=>`<button class="chip" data-act="mt" data-s="r" data-k="${i}">${PAIRS[i][1]}</button>`).join("")}</div></div><p class="lab-info" id="mtMsg">Ligue cada par</p><button class="btn outline" data-act="mtreset">🔄 Reiniciar</button>`}
+ACT.mtreset=matchStart;
+ACT.mt=b=>{if(b.classList.contains("ok"))return;
+ if(!mt.sel||mt.sel.dataset.s===b.dataset.s){if(mt.sel)mt.sel.classList.remove("sel");mt.sel=b;b.classList.add("sel");return}
+ const a=mt.sel;mt.sel=null;a.classList.remove("sel");
+ const ok=a.dataset.k===b.dataset.k;count(ok);
+ if(ok){a.classList.add("ok","off");b.classList.add("ok","off");mt.done++;E("mtMsg").textContent=mt.done>=PAIRS.length?(mt.err?"🎉 Completo! Erros: "+mt.err:"🏆 Perfeito, sem erros!"):"✅ Isso!"}
+ else{mt.err++;shakeEl(a);shakeEl(b);E("mtMsg").textContent="❌ Tente de novo"}};
+
+/* ===== Memória ===== */
+const MEMP=[["ATP","Energia"],["DNA","Genes"],["Ribossomo","Proteínas"],["Cloroplasto","Fotossíntese"],["Mitocôndria","Respiração"],["Lisossomo","Digestão"]];
+const mm={open:[],moves:0,found:0,lock:false};
+function memStart(){mm.open=[];mm.moves=0;mm.found=0;mm.lock=false;
+ const cards=shuffle(MEMP.flatMap((p,i)=>[{k:i,t:p[0]},{k:i,t:p[1]}]));
+ E("memGame").innerHTML=`<div class="mem-grid">${cards.map(c=>`<button class="mem" data-act="mem" data-k="${c.k}" data-t="${c.t}">?</button>`).join("")}</div><p class="lab-info" id="memMsg">Encontre os pares</p><button class="btn outline" data-act="memreset">🔄 Reiniciar</button>`}
+ACT.memreset=memStart;
+ACT.mem=b=>{if(mm.lock||b.classList.contains("up")||b.classList.contains("done"))return;
+ b.classList.add("up");b.textContent=b.dataset.t;mm.open.push(b);
+ if(mm.open.length<2)return;
+ mm.moves++;const [x,y]=mm.open;mm.open=[];
+ if(x.dataset.k===y.dataset.k){x.classList.replace("up","done");y.classList.replace("up","done");mm.found++;E("memMsg").textContent=mm.found>=MEMP.length?"🏆 Pronto! "+mm.moves+" jogadas":"✅ Par! ("+mm.found+"/"+MEMP.length+")"}
+ else{mm.lock=true;E("memMsg").textContent="Jogadas: "+mm.moves;setTimeout(()=>{[x,y].forEach(c=>{c.classList.remove("up");c.textContent="?"});mm.lock=false},800)}};
+
+/* ===== Flashcards ===== */
+const FC=[["Osmose","Passagem de água por membrana semipermeável, do meio hipotônico para o hipertônico."],["Mitose","Divisão que forma 2 células idênticas."],["Meiose","Divisão que forma 4 células haploides (gametas)."],["Fotossíntese","Luz + CO₂ + H₂O → glicose + O₂."],["Respiração aeróbia","Glicose + O₂ → CO₂ + H₂O + ATP."],["Enzima","Proteína que acelera reações químicas."],["Códon","Trinca de bases do RNAm que codifica um aminoácido."],["Gene","Trecho de DNA com a instrução para uma característica."],["Alelo","Cada forma alternativa de um gene."],["Homeostase","Equilíbrio do meio interno."],["Seleção natural","Quem tem variações vantajosas deixa mais descendentes."],["Mutualismo","Ambos se beneficiam e dependem um do outro."],["Produtor","Ser autótrofo, base da cadeia alimentar."],["Procarionte","Célula sem núcleo organizado."],["Vírus","Acelular; parasita intracelular obrigatório."],["Peptidoglicano","Componente da parede das bactérias."]];
+const fc={list:[],i:0,back:false};
+function fcDraw(){const c=fc.list[fc.i];E("fcGame").innerHTML=`<button class="fcard" data-act="fcflip"><small>${fc.back?"DEFINIÇÃO":"TERMO · toque para virar"}</small>${fc.back?c[1]:c[0]}</button><div class="row" style="margin-top:10px"><button class="btn outline" data-act="fcprev">◀</button><span class="small" style="text-align:center">${fc.i+1}/${fc.list.length}</span><button class="btn outline" data-act="fcshuf">🔀</button><button class="btn outline" data-act="fcnext">▶</button></div>`}
+ACT.fcflip=()=>{fc.back=!fc.back;fcDraw();popEl(E("fcGame").firstChild)};
+ACT.fcnext=()=>{fc.i=(fc.i+1)%fc.list.length;fc.back=false;fcDraw()};
+ACT.fcprev=()=>{fc.i=(fc.i+fc.list.length-1)%fc.list.length;fc.back=false;fcDraw()};
+ACT.fcshuf=()=>{fc.list=shuffle(FC);fc.i=0;fc.back=false;fcDraw()};
+
+/* ===== Palavra-chave ===== */
+const KW=[["Processo que produz ATP degradando moléculas orgânicas.",["respira","ferment"],"respiração"],["Organela das plantas onde ocorre a fotossíntese.",["cloroplast"],"cloroplasto"],["Molécula que guarda a informação genética.",["dna","desoxirribonucleico"],"DNA"],["Passagem de água por membrana semipermeável.",["osmose"],"osmose"],["Divisão celular que forma gametas.",["meiose"],"meiose"],["Seres que produzem o próprio alimento.",["autotrof","produtor"],"autótrofos"],["Proteína que acelera reações químicas.",["enzima"],"enzima"],["O “endereço” de uma espécie no ambiente.",["habitat"],"habitat"],["Trinca de bases do RNAm que codifica um aminoácido.",["codon"],"códon"],["Ligação que une aminoácidos.",["peptidica"],"peptídica"]];
+const kw={list:[],i:0,score:0,tried:false};
+function kwStart(){kw.list=shuffle(KW);kw.i=0;kw.score=0;kwDraw()}
+function kwDraw(){
+ if(kw.i>=kw.list.length){E("kwGame").innerHTML=`<div style="text-align:center"><div style="font-size:2.6rem">${kw.score>=8?"🏆":"👏"}</div><h3>${kw.score} de ${kw.list.length}</h3><button class="btn" data-act="kwrestart">🔄 Jogar de novo</button></div>`;return}
+ kw.tried=false;const q=kw.list[kw.i];
+ E("kwGame").innerHTML=`<div class="deck-top small"><span>${kw.i+1}/${kw.list.length}</span><span>✅ ${kw.score}</span></div><h4 class="deck-q">${q[0]}</h4><input class="field" id="kwInput" placeholder="Digite a resposta" autocomplete="off"><div class="row" style="margin-top:10px"><button class="btn" data-act="kwcheck">Conferir</button><button class="btn outline" data-act="kwhint">💡 Dica</button><button class="btn outline" data-act="kwskip">Pular</button></div><div class="deck-fb" id="kwFb"></div>`}
+ACT.kwrestart=kwStart;
+ACT.kwhint=()=>{const a=kw.list[kw.i][2];E("kwFb").textContent="💡 "+a[0].toUpperCase()+" "+"_ ".repeat(a.length-1).trim()+"  ("+a.length+" letras)"};
+ACT.kwskip=()=>{if(!kw.tried){count(false)}E("kwFb").innerHTML="Resposta: <b>"+kw.list[kw.i][2]+"</b>";setTimeout(()=>{kw.i++;kwDraw()},1100)};
+ACT.kwcheck=()=>{const inp=E("kwInput");if(!inp||!inp.value.trim())return;const v=norm(inp.value),q=kw.list[kw.i];
+ const ok=q[1].some(k=>v.includes(k));
+ if(ok){if(!kw.tried)kw.score++;count(!kw.tried);E("kwFb").textContent="✅ Isso! "+q[2];setTimeout(()=>{kw.i++;kwDraw()},900)}
+ else{if(!kw.tried)count(false);kw.tried=true;shakeEl(inp);E("kwFb").textContent="❌ Tente de novo (ou use a dica)"}};
+
+/* ===== Relâmpago ===== */
+const fl={t:30,score:0,timer:null,q:null};
+function flPool(){return bank.filter(q=>q.l!=="vestibular"&&q.q.length<=150)}
+function flIdle(){const best=state.flash||0;E("flashGame").innerHTML=`<div style="text-align:center"><div style="font-size:2.6rem">⚡</div><p class="lab-info">Recorde: ${best}</p><button class="btn" data-act="flstart">▶ Começar</button></div>`}
+ACT.flstart=()=>{fl.t=30;fl.score=0;flNext();clearInterval(fl.timer);fl.timer=setInterval(()=>{if(!active("exercicios")){clearInterval(fl.timer);flIdle();return}fl.t--;const m=E("flBar");if(m)m.style.width=(fl.t/30*100)+"%";const tt=E("flT");if(tt)tt.textContent=fl.t+"s";if(fl.t<=0){clearInterval(fl.timer);flEnd()}},1000)};
+function flNext(){const p=flPool(),q=p[rnd(p.length)];const idx=shuffle(q.o.map((_,k)=>k));fl.q={q:q.q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)};
+ E("flashGame").innerHTML=`<div class="deck-top small"><span id="flT">${fl.t}s</span><span>✅ ${fl.score}</span></div><div class="meter"><i id="flBar" style="width:${fl.t/30*100}%"></i></div><h4 class="deck-q">${fl.q.q}</h4><div class="deck-opts">${fl.q.o.map((o,j)=>`<button class="btn outline" data-act="fl" data-j="${j}">${o}</button>`).join("")}</div>`}
+ACT.fl=b=>{if(fl.lock||fl.t<=0)return;fl.lock=true;const j=Number(b.dataset.j),ok=j===fl.q.a;const bs=E("flashGame").querySelectorAll(".deck-opts .btn");bs[fl.q.a].classList.add("okb");if(!ok)b.classList.add("nob");if(ok)fl.score++;count(ok);setTimeout(()=>{fl.lock=false;if(fl.t>0)flNext()},550)};
+function flEnd(){const best=state.flash||0,rec=fl.score>best;if(rec){state.flash=fl.score;save()}E("flashGame").innerHTML=`<div style="text-align:center"><div style="font-size:2.6rem">${rec?"🏆":"⏱️"}</div><h3>${fl.score} acertos</h3><p class="lab-info">${rec?"Novo recorde!":"Recorde: "+best}</p><button class="btn" data-act="flstart">🔄 De novo</button></div>`}
+
+/* ===== filtro ===== */
+ACT.exf=b=>{b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".card.ex").forEach(c=>{c.style.display=(b.dataset.v==="all"||c.dataset.cat===b.dataset.v)?"":"none"})};
+
+/* ===== start ===== */
+window.BIOX={deckInit,count,shakeEl,popEl};
+cellRender();mitShow(0);osmoRender();fotoRender();enzRender();pnRender();dnaNew();enerRender();
+ogInit("labChain",CHAINS);ogInit("exOrder",PROCS);
+deckInit("vf",VF,{n:10});deckInit("proc",PROC,{n:10});deckInit("mm",MM,{n:10});deckInit("fr",FR,{n:10});
+deckInit("cmp",CMPL,{n:10,shuffle:true});deckInit("quem",QUEM,{n:10,shuffle:true});
+matchStart();memStart();fc.list=shuffle(FC);fcDraw();kwStart();flIdle();
+}
+
+function mgInit(){
+const E=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const A={};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&A[b.dataset.act])A[b.dataset.act](b,e)});
+const active=id=>E(id).classList.contains("active");
+const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+A.mgtab=b=>{b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));E("mg-ws").hidden=b.dataset.v!=="ws";E("mg-xw").hidden=b.dataset.v!=="xw";E("mg-cp").hidden=b.dataset.v!=="cp"};
+
+/* ================= CAÇA-PALAVRAS ================= */
+const WS_POOL=[["CELULA","Unidade básica da vida"],["NUCLEO","Guarda o DNA da célula"],["MITOSE","Divisão que forma 2 células idênticas"],["MEIOSE","Divisão que forma os gametas"],["ENZIMA","Proteína que acelera reações químicas"],["OSMOSE","Passagem de água pela membrana"],["RIBOSSOMO","Fabrica as proteínas"],["CLOROPLASTO","Organela onde ocorre a fotossíntese"],["MITOCONDRIA","Organela que produz ATP"],["LISOSSOMO","Organela que digere substâncias"],["GENE","Trecho de DNA com uma instrução"],["FUNGO","Reino dos cogumelos e das leveduras"],["BACTERIA","Procarionte unicelular"],["VIRUS","Acelular e parasita obrigatório"],["ECOLOGIA","Estuda os seres vivos e o ambiente"],["EVOLUCAO","Mudança das populações ao longo do tempo"],["HABITAT","O “endereço” de uma espécie"],["PROTEINA","Formada por aminoácidos"],["GLICOSE","Açúcar usado na respiração celular"],["CLOROFILA","Pigmento verde da fotossíntese"],["ALELO","Forma alternativa de um gene"],["VACUOLO","Armazena água nas células vegetais"],["GOLGI","Empacota e envia substâncias"],["MEMBRANA","Controla o que entra e sai da célula"],["CROMOSSOMO","DNA enrolado com proteínas"],["PLANTA","Ser autótrofo e fotossintetizante"],["ANTIBIOTICO","Remédio que combate bactérias"],["PRODUTOR","Base da cadeia alimentar"],["ENERGIA","Passa de nível em nível na cadeia alimentar"],["ESPECIE","Grupo que gera descendentes férteis"]];
+const N=12,NW=8,DIRS=[[0,1],[1,0],[1,1],[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]];
+const FILL="AAAAEEEEIIIOOOUUSSRRNNTTCCLLMMPPDDVGBFHQJXZ";
+const ws={grid:[],words:[],found:new Set(),t:0,won:false,drag:null,anchor:null,hints:0};
+function wsGen(){
+ for(let att=0;att<80;att++){
+  const pick=shuffle(WS_POOL).slice(0,NW).sort((a,b)=>b[0].length-a[0].length);
+  const g=Array.from({length:N},()=>Array(N).fill(""));const placed=[];let ok=true;
+  for(const [w,clue] of pick){
+   let done=false;
+   for(let k=0;k<400&&!done;k++){
+    const d=DIRS[rnd(8)],len=w.length,r0=rnd(N),c0=rnd(N),r1=r0+d[0]*(len-1),c1=c0+d[1]*(len-1);
+    if(r1<0||r1>=N||c1<0||c1>=N)continue;
+    let fit=true;for(let i=0;i<len;i++){const ch=g[r0+d[0]*i][c0+d[1]*i];if(ch&&ch!==w[i]){fit=false;break}}
+    if(!fit)continue;
+    for(let i=0;i<len;i++)g[r0+d[0]*i][c0+d[1]*i]=w[i];
+    placed.push({w,clue,r:r0,c:c0,d});done=true;
+   }
+   if(!done){ok=false;break}
+  }
+  if(!ok)continue;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!g[r][c])g[r][c]=FILL[rnd(FILL.length)];
+  ws.grid=g;ws.words=placed;return;
+ }
+}
+function wsNew(){
+ wsGen();ws.found=new Set();ws.t=0;ws.won=false;ws.drag=null;ws.anchor=null;ws.hints=0;
+ E("wsGrid").innerHTML=ws.grid.map((row,r)=>row.map((ch,c)=>`<div class="ws-c" data-r="${r}" data-c="${c}">${ch}</div>`).join("")).join("");
+ const order=shuffle(ws.words);
+ E("wsClues").innerHTML=order.map(x=>`<li data-w="${x.w}">💡 ${x.clue}<span class="bl">${x.w.split("").map(()=>"_").join(" ")} <small>(${x.w.length})</small></span></li>`).join("");
+ E("wsInfo").textContent="0/"+ws.words.length;E("wsTime").textContent="⏱️ 00:00";
+ E("wsMsg").textContent="Arraste sobre as letras ou toque no início e no fim da palavra";
+}
+A.wsnew=wsNew;
+A.wshint=()=>{if(ws.won)return;const left=ws.words.filter(x=>!ws.found.has(x.w));if(!left.length)return;const x=left[rnd(left.length)];ws.hints++;
+ const el=E("wsGrid").querySelector(`[data-r="${x.r}"][data-c="${x.c}"]`);el.classList.add("hint");setTimeout(()=>el.classList.remove("hint"),2200);
+ E("wsMsg").textContent="💡 Procure “"+x.clue+"”: começa na casa piscando ("+x.w.length+" letras)"};
+function wsLine(r0,c0,r1,c1){
+ const dr=r1-r0,dc=c1-c0;if(!dr&&!dc)return [[r0,c0]];
+ const k=Math.round(Math.atan2(dr,dc)/(Math.PI/4)),dir=[Math.round(Math.sin(k*Math.PI/4)),Math.round(Math.cos(k*Math.PI/4))];
+ let len=Math.round((dr*dir[0]+dc*dir[1])/(dir[0]*dir[0]+dir[1]*dir[1]));len=Math.max(0,len);
+ const out=[];for(let i=0;i<=len;i++){const r=r0+dir[0]*i,c=c0+dir[1]*i;if(r<0||r>=N||c<0||c>=N)break;out.push([r,c])}
+ return out;
+}
+function wsPaint(cells){E("wsGrid").querySelectorAll(".ws-c.sel").forEach(x=>x.classList.remove("sel"));cells.forEach(([r,c])=>E("wsGrid").children[r*N+c].classList.add("sel"))}
+function wsCheck(cells){
+ const s=cells.map(([r,c])=>ws.grid[r][c]).join(""),rv=s.split("").reverse().join("");
+ const hit=ws.words.find(x=>!ws.found.has(x.w)&&(x.w===s||x.w===rv));
+ wsPaint([]);
+ if(!hit){E("wsMsg").textContent="❌ Essa não é uma das palavras";const g=E("wsGrid");g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake");return}
+ ws.found.add(hit.w);const hue=(ws.words.indexOf(hit)*47+120)%360;
+ cells.forEach(([r,c])=>{const el=E("wsGrid").children[r*N+c];el.classList.add("found");el.style.background=`hsl(${hue} 50% 32%)`});
+ const li=E("wsClues").querySelector(`[data-w="${hit.w}"]`);li.classList.add("found");li.querySelector(".bl").textContent=hit.w;
+ E("wsInfo").textContent=ws.found.size+"/"+ws.words.length;E("wsMsg").textContent="✅ "+hit.w+"!";
+ if(ws.found.size===ws.words.length){ws.won=true;const best=state.wsBest;const rec=!best||ws.t<best;if(rec){state.wsBest=ws.t;save()}
+  E("wsMsg").textContent="🎉 Todas encontradas em "+mmss(ws.t)+(ws.hints?" · "+ws.hints+" dica(s)":"")+(rec?" · novo recorde!":" · recorde "+mmss(best))}
+}
+const gridEl=E("wsGrid"),cellAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.closest?el.closest(".ws-c"):null};
+gridEl.addEventListener("pointerdown",e=>{if(ws.won)return;const c=e.target.closest(".ws-c");if(!c)return;e.preventDefault();try{gridEl.setPointerCapture(e.pointerId)}catch(_){}
+ const r=+c.dataset.r,cc=+c.dataset.c;ws.drag={r,c:cc,cells:[[r,cc]]};wsPaint(ws.drag.cells)});
+gridEl.addEventListener("pointermove",e=>{if(!ws.drag)return;const c=cellAt(e.clientX,e.clientY);if(!c)return;ws.drag.cells=wsLine(ws.drag.r,ws.drag.c,+c.dataset.r,+c.dataset.c);wsPaint(ws.drag.cells)});
+gridEl.addEventListener("pointercancel",()=>{ws.drag=null;wsPaint(ws.anchor?[ws.anchor]:[])});
+gridEl.addEventListener("pointerup",e=>{if(!ws.drag)return;const d=ws.drag;ws.drag=null;
+ if(d.cells.length>1){ws.anchor=null;wsCheck(d.cells);return}
+ const here=d.cells[0];
+ if(!ws.anchor){ws.anchor=here;wsPaint([here]);return}
+ if(ws.anchor[0]===here[0]&&ws.anchor[1]===here[1]){ws.anchor=null;wsPaint([]);return}
+ const a=ws.anchor;ws.anchor=null;wsCheck(wsLine(a[0],a[1],here[0],here[1]));
+});
+setInterval(()=>{if(ws.won||!active("minigames")||E("mg-ws").hidden)return;ws.t++;E("wsTime").textContent="⏱️ "+mmss(ws.t)},1000);
+
+/* ================= BIOLOGIA (palavras cruzadas) ================= */
+const WORD="BIOLOGIA";
+const XW=[
+ [["HERBIVORO",3,"Animal que se alimenta de plantas"],["ANTIBIOTICO",4,"Remédio usado contra bactérias"],["CARBOIDRATO",3,"Nutriente energético (açúcares, amido)"]],
+ [["VIRUS",1,"Acelular: só se reproduz dentro de células"],["ENZIMA",3,"Proteína que acelera reações químicas"],["MITOSE",1,"Divisão que forma 2 células idênticas"]],
+ [["CLOROFILA",2,"Pigmento verde da fotossíntese"],["NUCLEO",5,"Guarda o DNA da célula"],["OSMOSE",3,"Passagem de água por membrana semipermeável"],["MITOCONDRIA",3,"Organela que produz ATP na respiração"]],
+ [["CELULA",2,"Unidade básica da vida"],["GLICOSE",1,"Açúcar usado na respiração celular"],["MOLECULA",2,"Conjunto de átomos ligados"]],
+ [["PROTEINA",2,"Polímero formado por aminoácidos"],["VACUOLO",4,"Armazena água na célula vegetal"],["LISOSSOMO",3,"Organela que digere substâncias"]],
+ [["ORGANELA",2,"Estrutura funcional dentro da célula"],["ALGA",2,"Organismo aquático fotossintetizante"],["ECOLOGIA",5,"Estuda os seres vivos e o ambiente"],["FAGOCITOSE",2,"Célula engloba partículas sólidas"]],
+ [["MEIOSE",2,"Divisão que forma os gametas"],["BACTERIA",6,"Procarionte unicelular"],["ESPECIE",5,"Grupo que gera descendentes férteis"]],
+ [["EVOLUCAO",6,"Mudança das populações ao longo do tempo"],["ENERGIA",6,"Flui em sentido único pela cadeia alimentar"],["ADAPTACAO",2,"Característica que favorece a sobrevivência"]]
+];
+const xw={rows:[],won:false,hints:0};
+const letters=s=>norm(s).toUpperCase().replace(/[^A-Z]/g,"");
+function xwNew(){
+ xw.rows=XW.map((opts,i)=>{const o=opts[rnd(opts.length)];return {w:o[0],idx:o[1],clue:o[2],L:WORD[i]}});
+ xw.won=false;xw.hints=0;
+ const left=Math.max(...xw.rows.map(r=>r.idx)),right=Math.max(...xw.rows.map(r=>r.w.length-r.idx-1)),n=left+1+right;
+ E("xwBox").style.setProperty("--n",n);
+ E("xwBox").innerHTML=xw.rows.map((r,i)=>{
+  let h="";for(let j=0;j<n;j++){const p=j-(left-r.idx);
+   if(p<0||p>=r.w.length)h+='<i class="xw-e"></i>';
+   else if(p===r.idx)h+=`<span class="xw-x">${r.w[p]}</span>`;
+   else h+=`<input class="xw-in" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" data-r="${i}" data-j="${j}" data-p="${p}" aria-label="Palavra ${i+1}, letra ${p+1}">`}
+  return `<div class="xw-line" id="xwl${i}"><span class="xw-num">${i+1}</span><div class="xw-cells" style="--n:${n}">${h}</div></div>`}).join("");
+ E("xwClues").innerHTML=xw.rows.map((r,i)=>`<li id="xwc${i}">${r.clue} <span class="small muted">(${r.w.length} letras)</span></li>`).join("");
+ E("xwMsg").textContent="";E("xwCur").textContent="👆 Toque em uma casa para ver a dica";
+}
+A.xwnew=xwNew;
+const rowIn=r=>[...E("xwBox").querySelectorAll(`.xw-in[data-r="${r}"]`)];
+function inputAt(r,j){const all=rowIn(r);if(!all.length)return null;return all.reduce((b,x)=>Math.abs(+x.dataset.j-j)<Math.abs(+b.dataset.j-j)?x:b)}
+function xwRowCheck(r,mark){
+ const row=xw.rows[r],ins=rowIn(r);let full=true,ok=true;
+ ins.forEach(inp=>{const exp=row.w[+inp.dataset.p],v=inp.value;
+  if(!v){full=false;if(mark)inp.classList.remove("ok","bad");return}
+  if(v!==exp){ok=false;if(mark){inp.classList.add("bad");inp.classList.remove("ok")}}
+  else if(mark){inp.classList.add("ok");inp.classList.remove("bad")}});
+ if(full&&ok){E("xwl"+r).classList.add("done");E("xwc"+r).classList.add("done");ins.forEach(i=>{i.readOnly=true;i.classList.add("ok")});return true}
+ return false;
+}
+function xwAll(){const done=xw.rows.every((_,i)=>E("xwl"+i).classList.contains("done"));
+ if(done&&!xw.won){xw.won=true;E("xwMsg").textContent="🎉 BIOLOGIA completa!"+(xw.hints?" ("+xw.hints+" dica(s))":" Sem dicas!")}
+ return done}
+A.xwcheck=()=>{let wrong=0;xw.rows.forEach((_,i)=>{xwRowCheck(i,true);rowIn(i).forEach(x=>{if(x.classList.contains("bad"))wrong++})});
+ if(!xwAll())E("xwMsg").textContent=wrong?"❌ "+wrong+" letra(s) errada(s) em vermelho":"👍 Tudo certo até aqui, continue!"};
+A.xwhint=()=>{const open=xw.rows.map((_,i)=>i).filter(i=>!E("xwl"+i).classList.contains("done"));if(!open.length)return;
+ const r=open[rnd(open.length)],row=xw.rows[r],ins=rowIn(r),t=ins.find(x=>x.value!==row.w[+x.dataset.p]);if(!t)return;
+ t.value=row.w[+t.dataset.p];t.classList.remove("bad");t.classList.add("hintc");xw.hints++;xwRowCheck(r,false);
+ E("xwMsg").textContent="💡 Revelei uma letra da palavra "+(r+1);xwAll()};
+A.xwclear=()=>{xw.rows.forEach((_,i)=>{if(E("xwl"+i).classList.contains("done"))return;rowIn(i).forEach(x=>{x.value="";x.classList.remove("ok","bad","hintc")})});E("xwMsg").textContent=""};
+E("xwBox").addEventListener("input",e=>{const inp=e.target.closest(".xw-in");if(!inp)return;
+ const v=letters(inp.value).slice(-1);inp.value=v;inp.classList.remove("ok","bad","hintc");
+ if(v){const ins=rowIn(+inp.dataset.r),k=ins.indexOf(inp);if(ins[k+1]&&!ins[k+1].readOnly)ins[k+1].focus()}
+ xwRowCheck(+inp.dataset.r,false);xwAll()});
+E("xwBox").addEventListener("keydown",e=>{const inp=e.target.closest(".xw-in");if(!inp)return;
+ const r=+inp.dataset.r,j=+inp.dataset.j,ins=rowIn(r),k=ins.indexOf(inp);let t=null;
+ if(e.key==="Backspace"&&!inp.value)t=ins[k-1];
+ else if(e.key==="ArrowLeft")t=ins[k-1];else if(e.key==="ArrowRight")t=ins[k+1];
+ else if(e.key==="ArrowUp")t=r>0?inputAt(r-1,j):null;else if(e.key==="ArrowDown")t=r<xw.rows.length-1?inputAt(r+1,j):null;
+ if(t){e.preventDefault();t.focus();t.select()}});
+E("xwBox").addEventListener("focusin",e=>{const inp=e.target.closest(".xw-in");if(!inp)return;const r=xw.rows[+inp.dataset.r];E("xwCur").textContent=(+inp.dataset.r+1)+" · "+r.clue+" ("+r.w.length+" letras)";inp.select()});
+
+wsNew();xwNew();
+}
+
+function meiInit(){
+const E=id=>document.getElementById(id);
+const G="#bce78a",O="#f0a35e",BG="#183b2b",ST="#65b987",NU="#8bcf91";
+const cen=(x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#10261c"/>`;
+const Xc=(x,y,s,c)=>`<g><path d="M${x-6*s} ${y-12*s}L${x+6*s} ${y+12*s}M${x+6*s} ${y-12*s}L${x-6*s} ${y+12*s}" stroke="${c}" stroke-width="4.5" stroke-linecap="round" fill="none"/>${cen(x,y)}</g>`;
+const up=(x,y,s,c)=>`<g><path d="M${x-7*s} ${y+9*s}L${x} ${y-4*s}L${x+7*s} ${y+9*s}" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${cen(x,y-4*s+1)}</g>`;
+const dn=(x,y,s,c)=>`<g><path d="M${x-7*s} ${y-9*s}L${x} ${y+4*s}L${x+7*s} ${y-9*s}" stroke="${c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${cen(x,y+4*s-1)}</g>`;
+const ln=(x,y,h,c,tipc)=>`<g><path d="M${x} ${y-h}L${x} ${y+h}" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>${tipc?`<path d="M${x} ${y-h}L${x} ${y-h+6}" stroke="${tipc}" stroke-width="4.5" stroke-linecap="round"/>`:""}${cen(x,y)}</g>`;
+const tip=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>`;
+const circ=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${BG}" stroke="${ST}" stroke-width="4"/>`;
+const ell=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${BG}" stroke="${ST}" stroke-width="4"/>`;
+const ring=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${NU}" stroke-dasharray="4 4" stroke-width="2.5"/>`;
+const fib=(a,b,c,d)=>`<path d="M${a} ${b}L${c} ${d}" stroke="#7dc99a" stroke-width="1.4" opacity=".65"/>`;
+const eq=`stroke="#7dc99a" stroke-dasharray="4 6" stroke-width="2"`;
+const txt=(x,y,t,c="#9aafa2",s=9)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="700" fill="${c}">${t}</text>`;
+const PH=[
+ {g:"I",n:"Prófase",t:"Homólogos pareiam e trocam pedaços (crossing-over)",p:"2n = 4",c:"4 cromossomos duplicados, em 2 pares",
+  svg:circ(100,100,84)+ring(100,100,60)
+   +Xc(91,78,1.25,G)+Xc(109,78,1.25,O)+tip(97,70,99.7,63,O)+tip(103,70,100.3,63,G)+`<circle cx="100" cy="66" r="9" fill="none" stroke="#e9bd68" stroke-width="1.8"/>`
+   +Xc(90,124,.85,G)+Xc(106,124,.85,O)+txt(100,34,"✂ crossing-over","#e9bd68",9)},
+ {g:"I",n:"Metáfase",t:"Pares de homólogos alinhados no centro",p:"2n = 4",c:"os pares ficam lado a lado no equador",
+  svg:circ(100,100,84)+`<path d="M100 24V176" ${eq}/>`+[78,126].map(y=>fib(20,100,86,y)+fib(180,100,114,y)).join("")
+   +Xc(90,78,1.25,G)+Xc(110,78,1.25,O)+Xc(91,126,.85,G)+Xc(109,126,.85,O)},
+ {g:"I",n:"Anáfase",t:"Homólogos se separam e vão para polos opostos",p:"2n → n",c:"cada polo recebe 2 cromossomos duplicados",
+  svg:ell(100,100,92,72)+[78,126].map(y=>fib(20,100,58,y)+fib(180,100,142,y)).join("")
+   +Xc(56,78,1.25,G)+Xc(58,126,.85,G)+Xc(144,78,1.25,O)+Xc(142,126,.85,O)},
+ {g:"I",n:"Telófase",t:"Formam-se 2 células haploides (n)",p:"n = 2",c:"2 cromossomos ainda duplicados em cada célula",
+  svg:circ(52,100,43)+circ(148,100,43)+Xc(46,88,1.1,G)+Xc(60,122,.8,G)+Xc(142,88,1.1,O)+Xc(156,122,.8,O)+txt(52,160,"n")+txt(148,160,"n")},
+ {g:"II",n:"Prófase",t:"As 2 células se preparam; o DNA não duplica de novo",p:"n = 2",c:"2 cromossomos duplicados em cada célula",
+  svg:circ(52,100,43)+circ(148,100,43)+ring(52,100,30)+ring(148,100,30)+Xc(46,90,1.1,G)+Xc(60,116,.8,G)+Xc(142,90,1.1,O)+Xc(156,116,.8,O)},
+ {g:"II",n:"Metáfase",t:"Cromossomos alinhados no centro de cada célula",p:"n = 2",c:"alinhados no equador de cada célula",
+  svg:circ(52,100,43)+circ(148,100,43)+`<path d="M14 100H90M110 100H186" ${eq}/>`
+   +fib(52,60,38,100)+fib(52,60,68,100)+fib(52,140,38,100)+fib(52,140,68,100)+fib(148,60,134,100)+fib(148,60,164,100)+fib(148,140,134,100)+fib(148,140,164,100)
+   +Xc(38,100,.95,G)+Xc(68,100,.7,G)+Xc(134,100,.95,O)+Xc(164,100,.7,O)},
+ {g:"II",n:"Anáfase",t:"As cromátides-irmãs se separam",p:"n = 2",c:"cada polo recebe 2 cromossomos simples",
+  svg:ell(52,100,40,66)+ell(148,100,40,66)
+   +up(40,72,1,G)+up(66,76,.75,G)+dn(40,128,1,G)+dn(66,124,.75,G)+up(136,72,1,O)+up(162,76,.75,O)+dn(136,128,1,O)+dn(162,124,.75,O)},
+ {g:"II",n:"Telófase",t:"Formam-se 4 células haploides, todas diferentes",p:"n = 2",c:"4 células, cada uma com 2 cromossomos simples",
+  svg:circ(52,52,34)+circ(148,52,34)+circ(52,148,34)+circ(148,148,34)
+   +ln(44,52,11,G)+ln(60,52,7,G)+ln(140,52,11,G,O)+ln(156,52,7,O)+ln(44,148,11,O,G)+ln(60,148,7,G)+ln(140,148,11,O)+ln(156,148,7,O)}
+];
+window.BIO_MEI=PH.map(p=>({name:p.n+" "+p.g,svg:p.svg}));
+const st={i:0,timer:null};
+function show(i){st.i=(i+8)%8;const p=PH[st.i];
+ E("meiBox").innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="Meiose ${p.g}: ${p.n}. ${p.t}">${p.svg}</svg>`;
+ E("meiTxt").textContent=p.n+" "+p.g+": "+p.t.charAt(0).toLowerCase()+p.t.slice(1);
+ E("meiTag").textContent=p.g==="I"?"MEIOSE I · reducional":"MEIOSE II · equacional";
+ E("meiPl").textContent=p.p;E("meiCh").textContent=p.c;E("meiBar").style.width=((st.i+1)/8*100)+"%";
+ document.querySelectorAll("#meiG1 button,#meiG2 button").forEach(b=>b.classList.toggle("on",Number(b.dataset.i)===st.i))}
+function stop(){clearInterval(st.timer);st.timer=null;E("meiPlay").textContent="▶ Play"}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;
+ const a=b.dataset.act;
+ if(a==="mei"){stop();show(Number(b.dataset.i))}
+ else if(a==="meiprev"){stop();show(st.i-1)}
+ else if(a==="meinext"){stop();show(st.i+1)}
+ else if(a==="meiplay"){if(st.timer){stop();return}E("meiPlay").textContent="⏸ Pausar";if(st.i===7)show(0);st.timer=setInterval(()=>{if(!E("laboratorio").classList.contains("active")){stop();return}if(st.i===7){stop();return}show(st.i+1)},2000)}});
+show(0);
+}
+function compInit(){
+const E=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const CP=[["CELULA","Unidade básica da vida"],["NUCLEO","Guarda o DNA da célula"],["MITOSE","Divisão que forma 2 células idênticas"],["MEIOSE","Divisão que forma os gametas"],["ENZIMA","Proteína que acelera reações químicas"],["OSMOSE","Passagem de água por membrana semipermeável"],["RIBOSSOMO","Organela que fabrica proteínas"],["CLOROPLASTO","Organela da fotossíntese"],["MITOCONDRIA","Organela que produz ATP"],["LISOSSOMO","Organela de digestão intracelular"],["FOTOSSINTESE","Transforma luz em energia química"],["RESPIRACAO","Libera energia da glicose para formar ATP"],["FERMENTACAO","Degradação da glicose sem oxigênio"],["GLICOSE","Açúcar usado como combustível pelas células"],["PROTEINA","Formada por aminoácidos"],["LIPIDIO","Grupo das gorduras e dos óleos"],["CARBOIDRATO","Grupo dos açúcares e do amido"],["VITAMINA","Substância necessária em pequenas doses na dieta"],["EVOLUCAO","Mudança das populações ao longo das gerações"],["ECOLOGIA","Estudo das relações entre seres vivos e ambiente"],["HABITAT","O “endereço” de uma espécie"],["ECOSSISTEMA","Comunidade + ambiente físico"],["BIOSFERA","Conjunto de todos os ecossistemas da Terra"],["POPULACAO","Indivíduos da mesma espécie em um local"],["PRODUTOR","Ser que inicia a cadeia alimentar"],["DECOMPOSITOR","Recicla a matéria orgânica morta"],["PARASITISMO","Um se beneficia e prejudica o outro"],["MUTUALISMO","Os dois se beneficiam e dependem um do outro"],["PREDACAO","Um animal caça e come outro"],["FUNGO","Reino dos cogumelos e das leveduras"],["BACTERIA","Procarionte unicelular"],["VIRUS","Acelular e parasita obrigatório"],["PROTOZOARIO","Protista heterótrofo e unicelular"],["VERTEBRADO","Animal com coluna vertebral"],["CROMOSSOMO","DNA enrolado com proteínas"],["GENE","Trecho de DNA com uma instrução"],["ALELO","Forma alternativa de um gene"],["GENOTIPO","Conjunto de genes de um indivíduo"],["FENOTIPO","Característica que aparece no indivíduo"],["HOMEOSTASE","Equilíbrio do meio interno"],["MEMBRANA","Controla o que entra e sai da célula"],["CITOPLASMA","Região entre a membrana e o núcleo"],["VACUOLO","Armazena água nas células vegetais"],["CENTRIOLO","Participa da formação do fuso"],["RETICULO","Rede de membranas que produz e transporta substâncias"],["ANTIBIOTICO","Remédio que combate bactérias"],["TRANSCRICAO","DNA é copiado em RNA"],["TRADUCAO","RNAm é lido no ribossomo"],["CODON","Trinca de bases do RNAm"],["MUTACAO","Alteração no DNA"],["ESPECIE","Grupo que gera descendentes férteis"],["ESPECIACAO","Formação de novas espécies"]];
+const SHOW={f:.6,m:.4,d:0};
+const cp={rows:[],lv:"m",hints:0,won:false};
+const letters=s=>norm(s).toUpperCase().replace(/[^A-Z]/g,"");
+function cpNew(){
+ const lv=cp.lv;cp.hints=0;cp.won=false;
+ cp.rows=shuffle(CP).slice(0,8).map(([w,clue])=>{
+  const L=w.length,target=lv==="d"?1:Math.max(1,Math.min(L-2,Math.round(L*SHOW[lv])));
+  const show=new Set([0]);const pool=shuffle([...Array(L).keys()].slice(1));
+  while(show.size<target&&pool.length)show.add(pool.pop());
+  return {w,clue,show};
+ });
+ E("cpList").innerHTML=cp.rows.map((r,i)=>`<div class="cp-item" id="cpi${i}"><div class="cp-clue"><b>${i+1}.</b> 💡 ${r.clue} <small>(${r.w.length} letras)</small></div><div class="cp-word">${r.w.split("").map((ch,k)=>r.show.has(k)?`<span class="cp-g">${ch}</span>`:`<input class="xw-in cp-in" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" data-r="${i}" data-k="${k}" aria-label="Palavra ${i+1}, letra ${k+1}">`).join("")}</div></div>`).join("");
+ E("cpInfo").textContent="0/8";E("cpMsg").textContent="Complete as palavras usando as dicas";
+ document.querySelectorAll("#cpLv button").forEach(b=>b.classList.toggle("on",b.dataset.v===lv));
+}
+const rowIn=i=>[...E("cpList").querySelectorAll(`.cp-in[data-r="${i}"]`)];
+function rowCheck(i,mark){
+ const r=cp.rows[i],ins=rowIn(i);let full=true,ok=true;
+ ins.forEach(inp=>{const exp=r.w[+inp.dataset.k],v=inp.value;
+  if(!v){full=false;if(mark)inp.classList.remove("ok","bad");return}
+  if(v!==exp){ok=false;if(mark){inp.classList.add("bad");inp.classList.remove("ok")}}
+  else if(mark){inp.classList.add("ok");inp.classList.remove("bad")}});
+ if(full&&ok){E("cpi"+i).classList.add("done");ins.forEach(x=>{x.readOnly=true;x.classList.add("ok")});E("cpi"+i).querySelectorAll(".cp-g").forEach(x=>x.classList.add("okg"));return true}
+ return false;
+}
+function doneCount(){return cp.rows.filter((_,i)=>E("cpi"+i).classList.contains("done")).length}
+function update(){const n=doneCount();E("cpInfo").textContent=n+"/"+cp.rows.length;
+ if(n===cp.rows.length&&!cp.won){cp.won=true;E("cpMsg").textContent="🎉 Todas completas!"+(cp.hints?" ("+cp.hints+" dica(s))":" Sem usar dicas!")}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+ if(a==="cplv"){cp.lv=b.dataset.v;cpNew()}
+ else if(a==="cpnew")cpNew();
+ else if(a==="cpcheck"){let wrong=0;cp.rows.forEach((_,i)=>{rowCheck(i,true);rowIn(i).forEach(x=>{if(x.classList.contains("bad"))wrong++})});update();if(!cp.won)E("cpMsg").textContent=wrong?"❌ "+wrong+" letra(s) errada(s) em vermelho":"👍 Tudo certo até aqui!"}
+ else if(a==="cphint"){const open=cp.rows.map((_,i)=>i).filter(i=>!E("cpi"+i).classList.contains("done"));if(!open.length)return;
+  const i=open[rnd(open.length)],r=cp.rows[i],t=rowIn(i).find(x=>x.value!==r.w[+x.dataset.k]);if(!t)return;
+  t.value=r.w[+t.dataset.k];t.classList.remove("bad");t.classList.add("hintc");cp.hints++;rowCheck(i,false);E("cpMsg").textContent="💡 Revelei uma letra da palavra "+(i+1);update()}});
+E("cpList").addEventListener("input",e=>{const inp=e.target.closest(".cp-in");if(!inp)return;
+ const v=letters(inp.value).slice(-1);inp.value=v;inp.classList.remove("ok","bad","hintc");
+ if(v){const all=[...E("cpList").querySelectorAll(".cp-in")],k=all.indexOf(inp);const nx=all.slice(k+1).find(x=>!x.readOnly);if(nx&&(+nx.dataset.r===+inp.dataset.r||true))nx.focus()}
+ rowCheck(+inp.dataset.r,false);update()});
+E("cpList").addEventListener("keydown",e=>{const inp=e.target.closest(".cp-in");if(!inp)return;
+ const all=[...E("cpList").querySelectorAll(".cp-in")],k=all.indexOf(inp);let t=null;
+ if(e.key==="Enter"){e.preventDefault();document.querySelector('[data-act=cpcheck]').click();return}
+ if(e.key==="Backspace"&&!inp.value){for(let j=k-1;j>=0;j--)if(!all[j].readOnly){t=all[j];break}}
+ else if(e.key==="ArrowLeft")t=all[k-1];else if(e.key==="ArrowRight")t=all[k+1];
+ else if(e.key==="ArrowUp"){const r=+inp.dataset.r;for(let j=r-1;j>=0&&!t;j--)t=rowIn(j).find(x=>!x.readOnly)}
+ else if(e.key==="ArrowDown"){const r=+inp.dataset.r;for(let j=r+1;j<cp.rows.length&&!t;j++)t=rowIn(j).find(x=>!x.readOnly)}
+ if(t){e.preventDefault();t.focus();t.select()}});
+E("cpList").addEventListener("focusin",e=>{const i=e.target.closest(".cp-in");if(i)i.select()});
+cpNew();
+}
+function ex2Init(){
+const E=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const A={};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&A[b.dataset.act])A[b.dataset.act](b,e)});
+const {deckInit,count,shakeEl,popEl}=window.BIOX;
+const pick=a=>a[rnd(a.length)];
+
+/* ===== Que fase é esta? (imagens) ===== */
+const mitN=["Interfase","Prófase","Metáfase","Anáfase","Telófase"];
+const fq=(tipo,svg)=>`<span class="small muted">Esta imagem é de <b>${tipo}</b>. Qual é a fase?</span><svg viewBox="0 0 200 200" class="deck-svg">${svg}</svg>`;
+const FASE=[];
+window.BIO_MIT.forEach((svg,i)=>FASE.push({q:fq("MITOSE",svg),o:mitN,a:i}));
+window.BIO_MEI.forEach((p,i)=>{const others=shuffle(window.BIO_MEI.filter((_,k)=>k!==i)).slice(0,3).map(x=>x.name);FASE.push({q:fq("MEIOSE",p.svg),o:[p.name,...others],a:0})});
+deckInit("fase",FASE,{n:8,shuffle:true});
+
+/* ===== Intruso ===== */
+const mk=(grupo,itens,intruso,ex)=>({q:`Qual item <b>não pertence</b> ao grupo?<br><span class="small muted">${grupo}</span>`,o:[intruso,...itens],a:0,ex});
+const INTR=[
+ mk("Seres procariontes",["Bactéria","Cianobactéria","Arqueia"],"Levedura","Levedura é um fungo (eucarionte)."),
+ mk("Seres autótrofos",["Planta","Alga","Cianobactéria"],"Cogumelo","Cogumelos são heterótrofos."),
+ mk("Moléculas da informação genética",["DNA","RNAm","RNAt"],"ATP","ATP é a moeda energética."),
+ mk("Etapas da mitose",["Prófase","Metáfase","Telófase"],"Crossing-over","Crossing-over ocorre na meiose."),
+ mk("Carboidratos",["Glicose","Amido","Celulose"],"Colesterol","Colesterol é um lipídio."),
+ mk("Proteínas",["Colágeno","Hemoglobina","Anticorpo"],"Glicogênio","Glicogênio é um carboidrato."),
+ mk("Transportes passivos",["Osmose","Difusão simples","Difusão facilitada"],"Bomba de sódio e potássio","A bomba gasta ATP: transporte ativo."),
+ mk("Níveis tróficos",["Produtor","Consumidor primário","Consumidor secundário"],"Mutualismo","Mutualismo é uma relação ecológica."),
+ mk("Relações harmônicas",["Mutualismo","Comensalismo","Protocooperação"],"Predação","Predação é desarmônica."),
+ mk("Vertebrados",["Sapo","Cobra","Peixe"],"Caracol","Caracol é um molusco (invertebrado)."),
+ mk("Organelas com DNA próprio",["Núcleo","Mitocôndria","Cloroplasto"],"Lisossomo","Lisossomos não têm DNA."),
+ mk("Doenças causadas por vírus",["Gripe","Dengue","AIDS"],"Tuberculose","A tuberculose é causada por bactéria."),
+ mk("Reino Fungi",["Mofo","Levedura","Cogumelo"],"Alga","Algas são protistas (ou plantas, conforme o livro)."),
+ mk("Estruturas da célula vegetal",["Parede celular","Cloroplasto","Vacúolo grande"],"Centríolo","Centríolos são típicos de células animais."),
+ mk("Ocorrem na meiose",["Crossing-over","Formação de gametas","Redução do nº de cromossomos"],"Reparo de tecidos","Reparo de tecidos é função da mitose.")
+];
+deckInit("intr",INTR,{n:8,shuffle:true});
+
+/* ===== Biologia no dia a dia ===== */
+const dia=(q,ok,w1,w2,w3,ex)=>({q,o:[ok,w1,w2,w3],a:0,ex});
+const DIA=[
+ dia("Por que a massa do pão cresce antes de ir ao forno?","As leveduras fermentam e liberam CO₂","As bactérias fazem fotossíntese na massa","A farinha absorve água por mitose","O fermento produz oxigênio nos cloroplastos","Fermentação alcoólica: etanol + CO₂."),
+ dia("Sal sobre uma lesma faz ela murchar. Isso ocorre porque:","A água sai das células por osmose (meio hipertônico)","O sal entra e infla as células","A lesma realiza fotossíntese","O sal destrói o DNA na mesma hora","A água vai do meio com menos soluto para o com mais."),
+ dia("Por que antibiótico não cura gripe?","A gripe é causada por vírus, e antibióticos agem em bactérias","Porque a gripe não é uma doença","Porque o antibiótico só funciona em fungos","Porque o vírus é grande demais"," "),
+ dia("O iogurte é produzido por bactérias que realizam:","Fermentação lática","Fotossíntese","Quimiossíntese","Mitose do leite","O lactato acidifica o leite."),
+ dia("Em esforço muito intenso, quando falta O₂ nos músculos, as células obtêm energia por:","Fermentação lática","Fotossíntese","Meiose","Transcrição","Rende só 2 ATP por glicose."),
+ dia("A vacina protege porque:","Estimula o sistema imune a produzir anticorpos e células de memória","Mata todos os vírus do corpo na hora","Troca o DNA das células","Substitui os glóbulos brancos"," "),
+ dia("O uso excessivo de antibióticos favorece:","A seleção de bactérias resistentes","O surgimento de vírus","A fotossíntese das bactérias","A diminuição da variabilidade genética","Os resistentes sobrevivem e se multiplicam."),
+ dia("Queimadas intensificam o efeito estufa porque liberam:","CO₂","Oxigênio puro","Nitrogênio","Clorofila"," "),
+ dia("Por que a energia “diminui” ao longo da cadeia alimentar?","Boa parte é gasta no metabolismo e perdida como calor","Porque os predadores comem pouco","Porque a energia é reciclada","Porque os produtores não têm energia","Em média só ~10% passa ao nível seguinte."),
+ dia("Um casal de pigmentação normal tem um filho albino. O albinismo é uma característica:","Recessiva (os pais são heterozigotos)","Dominante e ligada ao sexo","Causada por vírus","Adquirida durante a vida","Aa × Aa pode gerar aa."),
+ dia("Por que carne-seca e geleias duram mais tempo?","O excesso de sal ou açúcar desidrata os microrganismos por osmose","Eles aquecem os microrganismos","Aumentam a fotossíntese","Eles fornecem clorofila","Meio hipertônico tira água das células."),
+ dia("Por que as folhas de plantas deixadas no escuro ficam amareladas?","Sem luz, a produção de clorofila é prejudicada","Porque o escuro produz carotenos","Porque a planta faz respiração demais","Porque o DNA é perdido"," ")
+].map(x=>({...x,ex:(x.ex||"").trim()}));
+deckInit("dia",DIA,{n:8,shuffle:true});
+
+/* ===== Em que reino? ===== */
+const R5=["Monera","Protista","Fungi","Plantae","Animalia"];
+const REINO=[["Bactéria",0],["Cianobactéria",0],["E. coli",0],["Ameba",1],["Plasmódio (malária)",1],["Alga verde",1],["Levedura",2],["Mofo",2],["Cogumelo",2],["Samambaia",3],["Musgo",3],["Pinheiro",3],["Esponja-do-mar",4],["Minhoca",4],["Estrela-do-mar",4],["Cobra",4]].map(x=>({q:x[0]+"?",o:R5,a:x[1]}));
+deckInit("reino",REINO,{n:10});
+
+/* ===== Faça as contas ===== */
+const GEN=[
+ ()=>{const n=2+rnd(4);return {q:`Uma célula passa por <b>${n}</b> mitoses seguidas. Quantas células existem no final?`,a:Math.pow(2,n),ex:`Cada mitose dobra: 2^${n} = ${Math.pow(2,n)}.`}},
+ ()=>{const k=2+rnd(5);return {q:`<b>${k}</b> células sofrem meiose. Quantas células haploides (gametas) são formadas?`,a:4*k,ex:`Cada meiose forma 4 células: ${k} × 4 = ${4*k}.`}},
+ ()=>{const E=[1000,2000,5000,10000,20000,50000][rnd(6)],c=1+rnd(3),nm=["primário","secundário","terciário"][c-1];return {q:`Os produtores armazenam <b>${E.toLocaleString("pt-BR")} kJ</b>. Com 10% de transferência, quantos kJ chegam ao consumidor <b>${nm}</b>?`,a:E/Math.pow(10,c),ex:`Divide por 10 a cada nível (${c}×): ${E/Math.pow(10,c)} kJ.`}},
+ ()=>{const k=4+rnd(27);return {q:`Uma espécie tem <b>2n = ${2*k}</b> cromossomos. Quantos cromossomos há em um gameta?`,a:k,ex:`n = ${2*k} ÷ 2 = ${k}.`}},
+ ()=>{const a=[20,22,25,30,35,40][rnd(6)];return {q:`Em um DNA de fita dupla, <b>${a}%</b> das bases são adenina. Qual a porcentagem de <b>guanina</b>?`,a:50-a,ex:`A = T = ${a}%, então C + G = ${100-2*a}% e G = ${50-a}%.`}},
+ ()=>{const k=4+rnd(17);return {q:`Um RNA mensageiro tem <b>${3*k}</b> bases (sem contar o códon de parada). Quantos aminoácidos a proteína terá?`,a:k,ex:`Cada códon tem 3 bases: ${3*k} ÷ 3 = ${k}.`}},
+ ()=>{const t=1+rnd(2);return {q:`Uma bactéria se divide a cada 20 minutos. Quantas bactérias existem após <b>${t} hora${t>1?"s":""}</b>, partindo de 1?`,a:Math.pow(2,3*t),ex:`${3*t} divisões: 2^${3*t} = ${Math.pow(2,3*t)}.`}},
+ ()=>{const o=[4,10,40,100][rnd(4)];return {q:`Em um microscópio, a ocular aumenta <b>10×</b> e a objetiva <b>${o}×</b>. Qual o aumento total?`,a:10*o,ex:`10 × ${o} = ${10*o}×.`}},
+ ()=>{const cs=[["Aa × Aa","aa",25],["Aa × Aa","dominante",75],["Aa × aa","Aa",50],["AA × aa","Aa",100],["Aa × aa","aa",50]][rnd(5)];return {q:`No cruzamento <b>${cs[0]}</b>, qual a porcentagem de descendentes <b>${cs[1]}</b>?`,a:cs[2],ex:`Monte o quadro de Punnett: ${cs[2]}%.`}},
+ ()=>{const k=2+rnd(5);return {q:`Uma glicose passa só pela glicólise (fermentação). Para <b>${k}</b> glicoses, qual o saldo total de ATP?`,a:2*k,ex:`Saldo de 2 ATP por glicose: ${k} × 2 = ${2*k}.`}}
+];
+const calc={list:[],i:0,score:0,tried:false};
+function calcStart(){const idx=shuffle([...Array(GEN.length).keys()]);calc.list=idx.slice(0,8).map(i=>GEN[i]());calc.i=0;calc.score=0;calcDraw()}
+function calcDraw(){
+ const box=E("calcGame");
+ if(calc.i>=calc.list.length){box.innerHTML=`<div style="text-align:center"><div style="font-size:2.6rem">${calc.score>=7?"🏆":calc.score>=5?"👏":"💪"}</div><h3>${calc.score} de ${calc.list.length}</h3><button class="btn" data-act="calcrestart">🔄 Jogar de novo</button></div>`;return}
+ calc.tried=false;const p=calc.list[calc.i];
+ box.innerHTML=`<div class="deck-top small"><span>${calc.i+1}/${calc.list.length}</span><span>✅ ${calc.score}</span></div><div class="meter"><i style="width:${calc.i/calc.list.length*100}%"></i></div><h4 class="deck-q">${p.q}</h4><input class="field" id="calcIn" inputmode="decimal" autocomplete="off" placeholder="Sua resposta (número)"><div class="row" style="margin-top:10px"><button class="btn" data-act="calccheck">Conferir</button><button class="btn outline" data-act="calcskip">Pular</button></div><div class="deck-fb" id="calcFb"></div>`;
+}
+A.calcrestart=calcStart;
+function calcNext(){calc.i++;calcDraw()}
+A.calcskip=()=>{const p=calc.list[calc.i];if(!calc.tried)count(false);E("calcFb").innerHTML=`Resposta: <b>${p.a}</b>. <span class="small muted">${p.ex}</span><div style="margin-top:8px"><button class="btn" data-act="calcnext">Próxima →</button></div>`;E("calcIn").readOnly=true};
+A.calcnext=calcNext;
+A.calccheck=()=>{const inp=E("calcIn");if(!inp||inp.readOnly||!inp.value.trim())return;const v=parseFloat(inp.value.replace(",","."));const p=calc.list[calc.i];
+ const ok=Math.abs(v-p.a)<0.01;
+ if(ok){if(!calc.tried)calc.score++;count(!calc.tried);inp.readOnly=true;E("calcFb").innerHTML=`✅ Correto! <span class="small muted">${p.ex}</span><div style="margin-top:8px"><button class="btn" data-act="calcnext">${calc.i+1>=calc.list.length?"Ver resultado":"Próxima →"}</button></div>`}
+ else{if(!calc.tried)count(false);calc.tried=true;shakeEl(inp);E("calcFb").textContent="❌ Não é esse. Tente de novo (ou pule)."}};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="calcIn"){e.preventDefault();A.calccheck()}if(e.key==="Enter"&&e.target.id==="fitaIn"){e.preventDefault();A.fitacheck()}});
+
+/* ===== Complete a fita ===== */
+const fita={list:[],i:0,score:0,tried:false};
+const COMP={A:"T",T:"A",C:"G",G:"C"},RNA={A:"U",T:"A",C:"G",G:"C"};
+function fitaStart(){fita.list=Array.from({length:6},(_,k)=>{const L=6+rnd(4);const s=Array.from({length:L},()=>"ATCG"[rnd(4)]).join("");const rna=k%2===1;return {s,rna,ans:s.split("").map(c=>(rna?RNA:COMP)[c]).join("")}});fita.i=0;fita.score=0;fitaDraw()}
+function fitaDraw(){const box=E("fitaGame");
+ if(fita.i>=fita.list.length){box.innerHTML=`<div style="text-align:center"><div style="font-size:2.6rem">${fita.score>=5?"🏆":"👏"}</div><h3>${fita.score} de ${fita.list.length}</h3><button class="btn" data-act="fitarestart">🔄 Jogar de novo</button></div>`;return}
+ fita.tried=false;const f=fita.list[fita.i];
+ box.innerHTML=`<div class="deck-top small"><span>${fita.i+1}/${fita.list.length}</span><span>✅ ${fita.score}</span></div><p class="small muted" style="margin:6px 0">${f.rna?"Transcreva para <b>RNA</b> (A→U, T→A, C→G, G→C)":"Escreva a fita <b>complementar de DNA</b> (A–T, C–G)"}</p><div class="og-ans" style="justify-content:center">${f.s.split("").map(c=>`<span class="chip off" style="background:#1b3d2d">${c}</span>`).join("")}</div><input class="field" id="fitaIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Digite as ${f.s.length} letras"><div class="row" style="margin-top:10px"><button class="btn" data-act="fitacheck">Conferir</button><button class="btn outline" data-act="fitaskip">Pular</button></div><div class="deck-fb" id="fitaFb"></div>`}
+A.fitarestart=fitaStart;
+A.fitanext=()=>{fita.i++;fitaDraw()};
+A.fitaskip=()=>{const f=fita.list[fita.i];if(!fita.tried)count(false);E("fitaIn").readOnly=true;E("fitaFb").innerHTML=`Resposta: <b>${f.ans}</b><div style="margin-top:8px"><button class="btn" data-act="fitanext">Próxima →</button></div>`};
+A.fitacheck=()=>{const inp=E("fitaIn");if(!inp||inp.readOnly||!inp.value.trim())return;const v=inp.value.toUpperCase().replace(/[^A-Z]/g,"");const f=fita.list[fita.i];
+ if(v===f.ans){if(!fita.tried)fita.score++;count(!fita.tried);inp.readOnly=true;E("fitaFb").innerHTML=`✅ Perfeito!<div style="margin-top:8px"><button class="btn" data-act="fitanext">${fita.i+1>=fita.list.length?"Ver resultado":"Próxima →"}</button></div>`}
+ else{if(!fita.tried)count(false);fita.tried=true;shakeEl(inp);E("fitaFb").textContent=f.rna&&v.includes("T")?"❌ No RNA não existe T: o par de A é U":"❌ Confira cada par e tente de novo"}};
+
+/* ===== Cientistas e descobertas ===== */
+const SCI=[["Mendel","Leis da hereditariedade (ervilhas)"],["Darwin","Seleção natural"],["Pasteur","Refutou a geração espontânea"],["Redi","Experimento da carne e das moscas"],["Hooke","Deu o nome “célula”"],["Watson e Crick","Modelo da dupla hélice do DNA"],["Lamarck","Uso e desuso"],["Miller","Simulou a atmosfera primitiva"]];
+const sc={sel:null,done:0,err:0,n:6};
+function sciStart(){sc.sel=null;sc.done=0;sc.err=0;const set=shuffle(SCI).slice(0,sc.n);sc.set=set;const right=shuffle(set.map((_,i)=>i));
+ E("sciGame").innerHTML=`<div class="two"><div class="col">${set.map((p,i)=>`<button class="chip" data-act="sci" data-s="l" data-k="${i}">${p[0]}</button>`).join("")}</div><div class="col">${right.map(i=>`<button class="chip" data-act="sci" data-s="r" data-k="${i}">${set[i][1]}</button>`).join("")}</div></div><p class="lab-info" id="sciMsg">Ligue cada cientista à descoberta</p><button class="btn outline" data-act="scireset">🔄 Novo sorteio</button>`}
+A.scireset=sciStart;
+A.sci=b=>{if(b.classList.contains("ok"))return;
+ if(!sc.sel||sc.sel.dataset.s===b.dataset.s){if(sc.sel)sc.sel.classList.remove("sel");sc.sel=b;b.classList.add("sel");return}
+ const a=sc.sel;sc.sel=null;a.classList.remove("sel");const ok=a.dataset.k===b.dataset.k;count(ok);
+ if(ok){a.classList.add("ok","off");b.classList.add("ok","off");sc.done++;E("sciMsg").textContent=sc.done>=sc.n?(sc.err?"🎉 Completo! Erros: "+sc.err:"🏆 Perfeito, sem erros!"):"✅ Isso!"}
+ else{sc.err++;shakeEl(a);shakeEl(b);E("sciMsg").textContent="❌ Tente de novo"}};
+
+/* ===== Forca ===== */
+const FORCA=[["CELULA","Unidade básica da vida"],["MITOSE","Divisão que forma 2 células idênticas"],["ENZIMA","Acelera reações químicas"],["OSMOSE","Passagem de água pela membrana"],["RIBOSSOMO","Fabrica proteínas"],["LISOSSOMO","Digere substâncias na célula"],["CLOROFILA","Pigmento verde"],["FOTOSSINTESE","Planta faz glicose com luz"],["FERMENTACAO","Energia sem oxigênio"],["EVOLUCAO","Populações mudam ao longo do tempo"],["ECOSSISTEMA","Comunidade + ambiente"],["PREDACAO","Um come o outro"],["BACTERIA","Procarionte unicelular"],["CROMOSSOMO","DNA + proteínas"],["GENOTIPO","Conjunto de genes"],["PROTEINA","Feita de aminoácidos"],["DECOMPOSITOR","Recicla matéria morta"],["VACUOLO","Guarda água na célula vegetal"],["HABITAT","Endereço da espécie"],["MUTUALISMO","Os dois ganham e dependem"]];
+const fo={w:"",clue:"",used:new Set(),err:0,over:false,streak:0,best:0};
+const PARTS=['<circle cx="85" cy="42" r="10"/>','<path d="M85 52V92"/>','<path d="M85 62L70 80"/>','<path d="M85 62L100 80"/>','<path d="M85 92L72 114"/>','<path d="M85 92L98 114"/>'];
+function foStart(){const [w,c]=FORCA[rnd(FORCA.length)];fo.w=w;fo.clue=c;fo.used=new Set();fo.err=0;fo.over=false;foDraw("")}
+function foDraw(msg){
+ const won=fo.w.split("").every(c=>fo.used.has(c)),lost=fo.err>=6;fo.over=won||lost;
+ const word=fo.w.split("").map(c=>fo.used.has(c)||lost?`<span class="fo-l ${lost&&!fo.used.has(c)?"miss":""}">${c}</span>`:'<span class="fo-l">&nbsp;</span>').join("");
+ const keys="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>`<button class="fo-k ${fo.used.has(c)?(fo.w.includes(c)?"hit":"nope"):""}" data-act="fok" data-c="${c}" ${fo.used.has(c)||fo.over?"disabled":""}>${c}</button>`).join("");
+ E("forcaGame").innerHTML=`<div class="deck-top small"><span>💡 ${fo.clue} <small>(${fo.w.length} letras)</small></span><span>🔥 ${fo.streak}</span></div><svg viewBox="0 0 120 130" class="fo-svg"><g stroke="#9aafa2" stroke-width="3" fill="none" stroke-linecap="round"><path d="M20 124H70M45 124V12H85V30"/></g><g stroke="#ff9a87" stroke-width="3.5" fill="none" stroke-linecap="round">${PARTS.slice(0,fo.err).join("")}</g></svg><div class="fo-word">${word}</div><div class="fo-keys">${keys}</div><p class="lab-info">${won?"🎉 Acertou! A palavra é "+fo.w:lost?"💀 Era “"+fo.w+"”":msg||"Vidas: "+"❤️".repeat(6-fo.err)+"🖤".repeat(fo.err)}</p><div class="row"><button class="btn outline" data-act="fohint" ${fo.over||fo.err>=5?"disabled":""}>💡 Revelar letra (-1 vida)</button><button class="btn ${fo.over?"":"outline"}" data-act="fonew">${fo.over?"▶ Próxima":"🔄 Trocar"}</button></div>`;
+ if(fo.over&&!fo.counted){fo.counted=true;count(won);if(won){fo.streak++}else fo.streak=0}
+}
+A.fonew=()=>{fo.counted=false;foStart()};
+A.fok=b=>{if(fo.over)return;const c=b.dataset.c;fo.used.add(c);if(!fo.w.includes(c))fo.err++;foDraw()};
+A.fohint=()=>{if(fo.over||fo.err>=5)return;const left=fo.w.split("").filter(c=>!fo.used.has(c));if(!left.length)return;fo.used.add(left[rnd(left.length)]);fo.err++;foDraw("💡 Revelei uma letra")};
+
+calcStart();fitaStart();sciStart();fo.counted=false;foStart();
+}
+fillTopics();renderStats();initChat();labInit();mgInit();meiInit();compInit();ex2Init();
+</script>
+</body></html>
